@@ -37,6 +37,9 @@ img, video { max-width: 100%; height: auto; }
 .post-list-title { display: block; font-size: 1.2rem; font-weight: 600; line-height: 1.3; }
 .post-link:hover .post-list-title { text-decoration: underline; text-decoration-thickness: .08em; }
 .post-list-sub { display: block; color: var(--muted); font-size: .95rem; margin-top: .2rem; }
+.post-list-main { flex: 1; }
+.post-list-main .post-link { display: block; }
+.post-list-alt { display: inline-block; font-family: var(--sans); font-size: .8rem; margin-top: .35rem; }
 .post-list-date { font-family: var(--sans); font-size: .8rem; color: var(--muted); white-space: nowrap; }
 .empty { color: var(--muted); }
 

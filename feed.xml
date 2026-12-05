@@ -1,0 +1,39 @@
+---
+layout: null
+permalink: /feed.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="utf-8"?>
+{%- comment -%}
+  Our own Atom feed, in place of jekyll-feed's default (the plugin skips its feed when this file exists).
+  It is the same as the default, plus the English versions in _translations/, so English readers get them too.
+{%- endcomment %}
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ site.lang | xml_escape }}">
+  <generator uri="https://jekyllrb.com/" version="{{ jekyll.version }}">Jekyll</generator>
+  <link href="{{ page.url | absolute_url }}" rel="self" type="application/atom+xml" />
+  <link href="{{ '/' | absolute_url }}" rel="alternate" type="text/html" hreflang="{{ site.lang | xml_escape }}" />
+  <updated>{{ site.time | date_to_xmlschema }}</updated>
+  <id>{{ page.url | absolute_url | xml_escape }}</id>
+  <title type="html">{{ site.title | smartify | xml_escape }}</title>
+  <subtitle>{{ site.description | xml_escape }}</subtitle>
+  <author><name>{{ site.author | xml_escape }}</name></author>
+  {%- assign entries = site.posts | concat: site.translations | sort: "date" | reverse %}
+  {%- assign cdata_end_token = "]]>" %}
+  {%- assign cdata_end_token_escaped = "]]]]><![CDATA[>" %}
+  {%- for post in entries limit: site.feed.posts_limit %}
+  <entry{% if post.lang %} xml:lang="{{ post.lang | xml_escape }}"{% endif %}>
+    {%- assign post_title = post.title | smartify | strip_html | normalize_whitespace | xml_escape %}
+    <title type="html">{{ post_title }}</title>
+    <link href="{{ post.url | absolute_url }}" rel="alternate" type="text/html" title="{{ post_title }}" />
+    <published>{{ post.date | date_to_xmlschema }}</published>
+    <updated>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</updated>
+    <id>{{ post.url | absolute_url | xml_escape }}</id>
+    <content type="html" xml:base="{{ post.url | absolute_url | xml_escape }}"><![CDATA[{{ post.content | strip | replace: cdata_end_token, cdata_end_token_escaped }}]]></content>
+    <author><name>{{ site.author | xml_escape }}</name></author>
+    {%- assign post_summary = post.description | default: post.excerpt %}
+    {%- if post_summary and post_summary != empty %}
+    <summary type="html"><![CDATA[{{ post_summary | strip_html | normalize_whitespace | replace: cdata_end_token, cdata_end_token_escaped }}]]></summary>
+    {%- endif %}
+  </entry>
+  {%- endfor %}
+</feed>

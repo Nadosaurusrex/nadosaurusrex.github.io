@@ -4,8 +4,10 @@ title: "L'intelligenza che sta con loro"
 date: 2026-10-11 00:00:00 +0000
 slug: "lintelligenza-che-sta-con-loro"
 source_file: "posts/lintelligenza-che-sta-con-loro.md"
-source_sha: d2b53602aec2af92
-lang: it
+source_sha: e7a14a2bd56c07fc
+description: "Due persone con lo stesso strumento. Lui fa una domanda e chiude. Lei resta nel ragionamento fino all'ora di cena."
+lang: "it"
+ref: "lintelligenza-che-sta-con-loro"
 ---
 
 Lorenzo ha fatto ingegneria con me. Oggi lavora nell'energia, e Claude lo usa come usa Google: una domanda, una risposta, chiude. Gli chiede di riscrivere una mail, di spiegargli una sigla, di dirgli quanto costa una pompa di calore. Quando gli ho raccontato la storia che sto per raccontare a voi, mi ha detto: "A me non fa mica così."
