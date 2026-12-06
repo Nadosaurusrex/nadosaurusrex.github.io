@@ -8,10 +8,18 @@ title: Writing
 <ul class="post-list">
   {%- for post in site.posts %}
   <li>
-    <a class="post-link" href="{{ post.url | relative_url }}">
-      <span class="post-list-title">{{ post.title | escape }}</span>
-      {% if post.subtitle %}<span class="post-list-sub">{{ post.subtitle | escape }}</span>{% endif %}
-    </a>
+    <div class="post-list-main">
+      <a class="post-link" href="{{ post.url | relative_url }}"{% if post.lang %} lang="{{ post.lang }}"{% endif %}>
+        <span class="post-list-title">{{ post.title | escape }}</span>
+        {% if post.subtitle %}<span class="post-list-sub">{{ post.subtitle | escape }}</span>{% endif %}
+      </a>
+      {%- if post.ref %}
+      {%- assign versions = site.translations | where: "ref", post.ref %}
+      {%- for v in versions %}
+      <a class="post-list-alt" href="{{ v.url | relative_url }}" hreflang="{{ v.lang }}" lang="{{ v.lang }}">{% if v.lang == "it" %}Leggi in italiano{% else %}Read in English{% endif %}: {{ v.title | escape }}</a>
+      {%- endfor %}
+      {%- endif %}
+    </div>
     <time class="post-list-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time>
   </li>
   {%- endfor %}

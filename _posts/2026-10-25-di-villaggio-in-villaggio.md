@@ -4,9 +4,10 @@ title: "Di villaggio in villaggio"
 date: 2026-10-25 00:00:00 +0000
 slug: "di-villaggio-in-villaggio"
 source_file: "posts/di-villaggio-in-villaggio.md"
-source_sha: f3b12dac08a5ca6f
-lang: it
-ref: di-villaggio-in-villaggio
+source_sha: 4d57d653d2683d85
+description: "L'AI diventa più intelligente ogni pochi mesi, ma quell'intelligenza va ai laboratori. Chi è indietro resta indietro, perché nessuno ricostruisce il posto dove vive."
+lang: "it"
+ref: "di-villaggio-in-villaggio"
 ---
 
 [A gennaio ho scritto]({{ site.baseurl }}/p/laccesso-non-il-talento/) che se sai leggere puoi andare avanti. Pensavo che l'AI fosse al servizio dell'umanità e potesse aiutare i deboli. Dopo mesi di studio mi sembra che la frontiera andrà verso la ricerca. E sì, il cancro curato aiuta anche loro, ma le persone indietro restano indietro, perché nessuno ricostruisce il posto dove vivono.
