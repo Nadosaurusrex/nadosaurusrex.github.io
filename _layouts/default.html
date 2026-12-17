@@ -23,9 +23,9 @@
 <body>
   <header class="site-header">
     <div class="wrap">
-      <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+      {% unless page.url == '/' %}<a class="site-title" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>{% endunless %}
       <nav class="site-nav">
-        <a href="{{ '/' | relative_url }}">Writing</a>
+        <a href="{{ '/writing/' | relative_url }}">Writing</a>
         <a href="{{ '/about/' | relative_url }}">About</a>
         <a href="{{ '/feed.xml' | relative_url }}" title="RSS feed">RSS</a>
       </nav>

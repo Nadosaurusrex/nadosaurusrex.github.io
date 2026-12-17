@@ -1,13 +1,16 @@
 ---
 layout: default
-title: Nadir Mohamed
 ---
-<section class="intro">
-  <p>{{ site.description | escape }}</p>
-  <p class="intro-by">Writing by <a href="{{ '/about/' | relative_url }}">Nadir Mohamed</a>.</p>
+<section class="hero">
+  <h1 class="hero-name">Nadir Mohamed</h1>
+  <p class="hero-bio">Applied AI at <a href="https://www.anthropic.com">Anthropic</a>, in London. I help companies build with Claude. Before that Stripe in Paris, where I built an internal AI search platform that reached 400+ people a day, and earlier Salesforce and Microsoft. Aerospace engineer from Politecnico di Milano. Milan, then Dublin, Paris, now London. I write <a href="{{ '/writing/' | relative_url }}">Access</a>, about who gets a way in when AI arrives. Obsessed with submarines for no good reason.</p>
 </section>
+
+<section class="home-section">
+  <h2 class="section-title">Writing</h2>
+  <p class="section-sub">{{ site.writing_title | escape }}. {{ site.writing_tagline | escape }}</p>
 <ul class="post-list">
-  {%- for post in site.posts %}
+  {%- for post in site.posts limit: 5 %}
   <li>
     <div class="post-list-main">
       <a class="post-link" href="{{ post.url | relative_url }}"{% if post.lang %} lang="{{ post.lang }}"{% endif %}>
@@ -25,4 +28,18 @@ title: Nadir Mohamed
   </li>
   {%- endfor %}
 </ul>
-{% if site.posts.size == 0 %}<p class="empty">No posts yet. Drop a Markdown file into <code>posts/</code> and run <code>python3 tools/sync.py --push</code>.</p>{% endif %}
+  {% if site.posts.size > 5 %}<p class="section-more"><a href="{{ '/writing/' | relative_url }}">All writing</a></p>{% endif %}
+</section>
+
+<section class="home-section">
+  <h2 class="section-title">Talks</h2>
+  <ul class="plain-list">
+    <li><span>Keynote, Build It Summit</span><span class="plain-list-meta">Paris, Dec 2026</span></li>
+  </ul>
+</section>
+
+<section class="home-section home-links">
+  <a href="https://www.linkedin.com/in/nadosaurusrex" rel="me">linkedin</a>
+  <a href="https://github.com/Nadosaurusrex" rel="me">github</a>
+  <a href="{{ '/feed.xml' | relative_url }}">rss</a>
+</section>

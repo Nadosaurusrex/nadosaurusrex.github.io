@@ -1,6 +1,10 @@
 # ---- Site settings -----------------------------------------------------------
-title: "Access"
-description: "Talent is everywhere. What's rare is a way in."
+title: "Nadir Mohamed"
+tagline: "Applied AI at Anthropic, writing Access"
+description: "Nadir Mohamed works on Applied AI at Anthropic in London and writes Access, essays on who gets a way in when AI arrives."
+# Name and line of the writing section (the blog used to be the whole site):
+writing_title: "Access"
+writing_tagline: "Talent is everywhere. What's rare is a way in."
 author: "Nadir Mohamed"
 lang: en
 # url/baseurl are filled in by the setup; GitHub Pages also sets url automatically.
