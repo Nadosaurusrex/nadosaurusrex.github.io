@@ -14,3 +14,7 @@ I'm Nadir Mohamed. Briefly: Milan, then Dublin, Paris, and now London. Trained a
 If you want me to come and show it at a school, a library or to your team, write to me on [LinkedIn](https://www.linkedin.com/in/nadosaurusrex).
 
 Nadir Mohamed
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Nadir Mohamed","url":"{{ '/about/' | absolute_url }}","description":"Aerospace engineer from Milan, now in London. Works at an AI lab and writes Access.","homeLocation":{"@type":"Place","name":"London"},"sameAs":[{% for l in site.social.links %}"{{ l }}"{% unless forloop.last %},{% endunless %}{% endfor %}]}}
+</script>

@@ -910,6 +910,12 @@ def push_changes(summary: str) -> None:
     else:
         git("commit", "-q", "--no-verify", "-m", summary)
         log("git: committed (%s)" % summary)
+    # The site is also edited from other machines: take their commits first, so the push is not rejected.
+    try:
+        git("pull", "--rebase", "-q")
+    except RuntimeError as e:
+        git("rebase", "--abort", check=False)
+        raise RuntimeError("could not merge the changes made elsewhere; nothing was pushed.\n%s" % e)
     p = subprocess.run(["git", "-C", ROOT, "push", "-q"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     out = p.stdout.decode("utf-8", "replace")
     if p.returncode != 0:
