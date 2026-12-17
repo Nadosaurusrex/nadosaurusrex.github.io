@@ -10,7 +10,6 @@ layout: default
 
 <section class="home-section">
   <h2 class="section-title">Writing</h2>
-  <p class="section-sub">{{ site.writing_title | escape }}. {{ site.writing_tagline | escape }}</p>
 <ul class="post-list">
   {%- for post in site.posts limit: 5 %}
   <li>
@@ -43,5 +42,4 @@ layout: default
 <section class="home-section home-links">
   <a href="https://www.linkedin.com/in/nadosaurusrex" rel="me">linkedin</a>
   <a href="https://github.com/Nadosaurusrex" rel="me">github</a>
-  <a href="{{ '/feed.xml' | relative_url }}">rss</a>
 </section>
