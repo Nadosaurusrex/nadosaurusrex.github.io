@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://nadosaurusrex.github.io/sitemap.xml
+Sitemap: https://nadirmohamed.com/sitemap.xml

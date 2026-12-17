@@ -4,7 +4,7 @@ description: "Talent is everywhere. What's rare is a way in."
 author: "Nadir Mohamed"
 lang: en
 # url/baseurl are filled in by the setup; GitHub Pages also sets url automatically.
-url: "https://nadosaurusrex.github.io"
+url: "https://nadirmohamed.com"
 baseurl: ""
 # Optional newsletter import source for tools/sync.py (empty = disabled):
 substack_url: ""
