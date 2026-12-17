@@ -1,7 +1,7 @@
 # ---- Site settings -----------------------------------------------------------
 title: "Access"
 description: "Talent is everywhere. What's rare is a way in."
-author: "Nadir"
+author: "Nadir Mohamed"
 lang: en
 # url/baseurl are filled in by the setup; GitHub Pages also sets url automatically.
 url: "https://nadosaurusrex.github.io"
@@ -47,3 +47,12 @@ exclude:
 # ---- Search engines (added 2026-08-19) ----
 webmaster_verifications:
   google: vXF10ReIlY4i7WWEmc1wnZA4Mf8O-CELhpE5cZjtRxo
+
+# ---- Identity for search engines (added 2026-12-17) ----
+# jekyll-seo-tag turns this into a schema.org Person with sameAs links on the home page.
+social:
+  name: "Nadir Mohamed"
+  links:
+    - https://www.linkedin.com/in/nadosaurusrex
+    - https://github.com/Nadosaurusrex
+    - https://www.youtube.com/@nadosaurusrex

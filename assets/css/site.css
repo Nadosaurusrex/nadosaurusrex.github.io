@@ -85,3 +85,6 @@ img, video { max-width: 100%; height: auto; }
   .post-list li { flex-direction: column; gap: .2rem; }
 }
 @media print { .site-header nav, .site-footer, .post-nav { display: none; } body { background: #fff; color: #000; } }
+
+.post-meta .post-author { color: inherit; }
+.intro-by { font-family: var(--sans); font-size: .9rem; color: var(--muted); margin-top: .4rem; }
