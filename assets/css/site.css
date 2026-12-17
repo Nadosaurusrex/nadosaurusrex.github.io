@@ -60,7 +60,7 @@ img, video { max-width: 100%; height: auto; }
 .home-links a { color: var(--muted); text-decoration: none; }
 .home-links a:hover { color: var(--fg); }
 
-.talk-photo { margin: 1.4rem 0 0; }
+.talk-photo { margin: 0 0 2rem; }
 .talk-photo img { display: block; width: 100%; height: auto; border-radius: 6px; }
 .talk-photo figcaption { font-size: .85rem; color: var(--muted); margin-top: .5rem; }
 

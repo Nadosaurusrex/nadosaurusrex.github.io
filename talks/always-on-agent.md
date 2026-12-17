@@ -1,0 +1,18 @@
+---
+layout: post
+title: "An always-on agent is asleep most of the time"
+subtitle: "Keynote, Build It Summit, Paris"
+date: 2026-12-03 14:20:00 +0100
+permalink: /talks/always-on-agent/
+description: "Nadir Mohamed's keynote at Build It Summit, Paris, 3 December 2026: an agent can be available all day without running its model all day."
+image: /assets/img/talks/nadir-mohamed-build-it-summit-keynote.jpg
+---
+
+<figure class="talk-photo">
+  <img src="{{ '/assets/img/talks/nadir-mohamed-build-it-summit-keynote.jpg' | relative_url }}" width="1456" height="819" alt="Nadir Mohamed on stage at Build It Summit in Paris, giving the keynote An always-on agent is asleep most of the time">
+  <figcaption>Build It Summit, CNIT Paris La Défense. Photo by <a href="https://www.linkedin.com/posts/jeanne-sauron_ravie-davoir-pu-assister-%C3%A0-fost-paris-cette-ugcPost-7534430515576168448-Luw0/">Jeanne Sauron</a>.</figcaption>
+</figure>
+
+An agent can be available all day without running its model all day. The talk is about what sits around the model: what wakes the agent up, what it remembers between one run and the next, what it is allowed to touch, and how its work gets back to you.
+
+[Speaker page on the Build It Summit site](https://builditsummit.com/speakers/#nadir-mohamed)
