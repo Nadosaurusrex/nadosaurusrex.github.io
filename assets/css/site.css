@@ -92,7 +92,8 @@ img, video { max-width: 100%; height: auto; }
 /* Home page: person first, then sections. */
 .hero { margin-bottom: 2.6rem; }
 .hero-name { font-size: 1.7rem; line-height: 1.2; margin: 0 0 1rem; font-weight: 700; letter-spacing: -.01em; }
-.hero-bio { font-size: 1.05rem; margin: 0; }
+.hero-bio { font-size: 1.05rem; margin: 0 0 1rem; }
+.hero-bio:last-child { margin-bottom: 0; }
 .home-section { margin-top: 2.6rem; }
 .section-title { font-family: var(--sans); font-size: 1.05rem; font-weight: 600; margin: 0 0 .3rem; }
 .section-title-page { font-size: 1.7rem; font-family: var(--serif); margin-bottom: .6rem; }
