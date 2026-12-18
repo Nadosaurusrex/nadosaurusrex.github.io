@@ -37,6 +37,9 @@ defaults:
     values: {layout: post}
   - scope: {path: ""}
     values: {layout: default, image: /assets/img/og/card.png}
+  # Google's ownership file is not a page: keep it out of sitemap.xml.
+  - scope: {path: "google81041ccd200ec72e.html"}
+    values: {sitemap: false}
   # og-cards:start  (written by tools/og_cards.py: each post's share image)
   - scope: {path: "_posts/2026-01-24-laccesso-non-il-talento.md"}
     values: {image: /assets/img/og/laccesso-non-il-talento.png}
