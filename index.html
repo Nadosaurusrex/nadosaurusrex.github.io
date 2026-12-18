@@ -4,6 +4,10 @@ image: /assets/img/talks/nadir-mohamed-build-it-summit-keynote.jpg
 ---
 <section class="hero">
   <h1 class="hero-name">Nadir Mohamed</h1>
+  {%- assign latest = site.posts.first %}
+  {%- if latest %}
+  <p class="hero-latest">Access: <a href="{{ latest.url | relative_url }}" data-goatcounter-click="home-latest:{{ latest.url | relative_url }}"{% if latest.lang %} lang="{{ latest.lang }}"{% endif %}>{{ latest.title | escape }}</a> <time class="post-list-date" datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: "%-d %b %Y" }}</time> · <a href="{{ '/writing/' | relative_url }}" data-goatcounter-click="home-all-writing">All&nbsp;writing</a></p>
+  {%- endif %}
   <p class="hero-bio">I work on Applied AI at Anthropic in London, helping companies build with Claude. Before that I was at Stripe, Salesforce and Microsoft, where I focused on building AI tools that people inside the company used every day.</p>
   <p class="hero-bio">I write <a href="{{ '/writing/' | relative_url }}">Access</a>. Because I believe talent is everywhere, and what's rare is a way in. For a long time you had to fit before you could learn or build anything: the money, the papers, the language.</p>
   <p class="hero-bio">Access is me working out, in public, how to get AI to the people who are usually left out.</p>

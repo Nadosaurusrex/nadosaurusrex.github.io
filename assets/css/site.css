@@ -37,6 +37,7 @@ img, video { max-width: 100%; height: auto; }
 .hero-name { font-size: 2.6rem; line-height: 1.05; margin: 0 0 1.4rem; font-weight: 700; letter-spacing: -.025em; }
 .hero-bio { font-size: 1.1rem; line-height: 1.6; margin: 0 0 1rem; }
 .hero-bio:last-child { margin-bottom: 0; }
+.hero-latest { font-size: .95rem; color: var(--muted); margin: 0 0 1.4rem; }
 .home-section { margin-top: 3.2rem; }
 .section-title { font-size: 1rem; font-weight: 650; margin: 0 0 1.1rem; color: var(--muted); }
 .section-title-page { font-size: 2.2rem; line-height: 1.1; letter-spacing: -.02em; color: var(--fg); font-weight: 700; margin-bottom: .6rem; }
