@@ -8,7 +8,7 @@ translation: true
 description: "AI is getting smarter every few months, but that intelligence goes to the labs. The people who are behind stay behind, because nobody rebuilds the place where they live."
 ---
 
-[In January I wrote]({{ site.baseurl }}/p/laccesso-non-il-talento/) that if you can read, you can move forward. I thought AI was there to serve humanity and could help the vulnerable. After months of study, I think the frontier is heading toward research. And yes, a cure for cancer helps them too, but the people who are behind stay behind, because nobody rebuilds the place where they live.
+[In January I wrote]({{ site.baseurl }}/p/laccesso-non-il-talento/) that if you can read, you can move forward. I thought AI was there to serve humanity and could help the weak. After months of study, I think the frontier is heading toward research. And yes, a cure for cancer helps them too, but the people who are behind stay behind, because nobody rebuilds the place where they live.
 
 [![METR chart: the length of software tasks that models can complete 50% of the time, from 2019 to 2026. The line rises exponentially.]({{ site.baseurl }}/assets/img/di-villaggio-in-villaggio/metr-time-horizons.png)](https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/)
 

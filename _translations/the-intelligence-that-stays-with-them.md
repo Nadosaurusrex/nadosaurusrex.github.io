@@ -28,6 +28,6 @@ Lorenzo isn't lazy and he isn't stupid. For twenty years we've all learned to us
 
 I see a lot of scenes like this one, and a lot of excitement that lasts as long as the demo. Sofie's is different. It's the relief of someone who, for the first time, can check instead of trusting blindly.
 
-This blog started with one idea: talent is everywhere, and what's rare is a way in. Until now, the door has always been something outside the person: language, money, margin for error. For Lorenzo the door is a different one. Nobody told him he can stay.
+This blog started with one idea: talent is everywhere, what's missing is a way in. Until now, the door has always been something outside the person: language, money, margin for error. For Lorenzo the door is a different one. Nobody told him he can stay.
 
 Sofie and Lorenzo have the same tool. She stayed.

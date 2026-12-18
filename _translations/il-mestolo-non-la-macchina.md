@@ -15,7 +15,7 @@ Oggi risento quella frase, a proposito dell'AI. In tanti hanno paura che renda s
 
 Noto che lo dice soprattutto chi ha sempre avuto un altro modo per entrare, e questo da solo non vuol dire che abbia torto. La strada lunga per loro ha funzionato. Una scuola fatta per loro. Libri nella loro lingua. Qualcuno seduto al tavolo con loro. Quando hai sempre avuto un modo per entrare, ti sembra merito del tuo impegno. **Da dentro, l'accesso è invisibile.** Così il modo per entrare degli altri sembra una scorciatoia, e prendere una scorciatoia sembra barare. I miei insegnanti non vedevano cosa mi mancava, e oggi in tanti non lo vedono in un ragazzino con l'AI.
 
-Voglio rendere giustizia a questa preoccupazione. Per chi la esprime può essere vera: se lasci che la macchina pensi al posto tuo, perdi qualcosa di vero.
+Voglio rendere giustizia a questa preoccupazione. Per chi la esprime può essere vera: se lasci che la macchina pensi al posto tuo, perdi davvero qualcosa.
 
 Poi ci sono le persone che non hanno mai avuto niente di tutto questo. Lente, non madrelingua, senza soldi per la strada lunga, a cui hanno detto che non sono il tipo. Non credo che siano meno intelligenti. Credo che nessuno si sia mai seduto con loro. **È in quelle mani che voglio l'AI.** Per loro è la prima cosa paziente che gli abbia mai spiegato qualcosa due volte, e sono i primi a sentirsi dire che è barare.
 
@@ -35,7 +35,7 @@ L'AI ha la pazienza di mia madre. Ti sta accanto per tutto il tempo che serve, t
 
 Sceglie la persona che tiene il mestolo.
 
-Mia madre l'ha fatto per me. Adesso tocca a noi, con un'AI aperta sul tavolo. Prima di dire che una persona bara, o che si sta rimbambendo, **chiediti se qualcuno si è mai seduto con lei.** Poi siediti e fai in modo che sia il secondo caso: il suo problema, con le sue parole, guidi tu, e non te ne vai. Scegli la persona che avresti saltato, quella che tanto tempo fa hai deciso non si sarebbe applicata.
+Mia madre l'ha fatto per me. Adesso tocca a noi, con un'AI aperta sul tavolo. Prima di dire che una persona bara, o che si sta rimbambendo, **chiediti se qualcuno si è mai seduto con quella persona.** Poi siediti e fai in modo che sia il secondo caso: il suo problema, con le sue parole, guidi tu, e non te ne vai. Scegli la persona che avresti saltato, quella che tanto tempo fa hai deciso non si sarebbe applicata.
 
 Una volta sembravo così anch'io.
 

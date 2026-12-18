@@ -1,5 +1,6 @@
 {%- comment -%}
-  The Atom feed of one language: every essay in that language, originals and translations,
+  The Atom feed of one language: the same essays as that language's lists (every essay in
+  that language, plus any essay with no version in it yet, marked with its own xml:lang),
   newest first. feed.xml (English) and it/feed.xml (Italian) include it. It is jekyll-feed's
   default feed (the plugin skips its own when feed.xml exists), limited to one language.
   [include atom-feed.xml lang="en"]
@@ -15,11 +16,11 @@
   {%- assign feed_home = site.pages | where: "ref", "home" | where: "lang", include.lang | first %}
   <subtitle>{{ feed_home.description | default: site.description | xml_escape }}</subtitle>
   <author><name>{{ site.author | xml_escape }}</name></author>
-  {%- assign entries = site.posts | concat: site.translations | where: "lang", include.lang | sort: "date" | reverse %}
+  {%- include essays-in.html lang=include.lang %}
   {%- assign cdata_end_token = "]]>" %}
   {%- assign cdata_end_token_escaped = "]]]]><![CDATA[>" %}
-  {%- for post in entries limit: site.feed.posts_limit %}
-  <entry>
+  {%- for post in essays limit: site.feed.posts_limit %}
+  <entry{% if post.lang != include.lang %} xml:lang="{{ post.lang | xml_escape }}"{% endif %}>
     {%- assign post_title = post.title | smartify | strip_html | normalize_whitespace | xml_escape %}
     <title type="html">{{ post_title }}</title>
     <link href="{{ post.url | absolute_url }}" rel="alternate" type="text/html" title="{{ post_title }}" />
