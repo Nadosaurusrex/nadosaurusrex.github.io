@@ -63,6 +63,10 @@ img, video { max-width: 100%; height: auto; }
 .talk-photo { margin: 0 0 2rem; }
 .talk-photo img { display: block; width: 100%; height: auto; border-radius: 6px; }
 .talk-photo figcaption { font-size: .85rem; color: var(--muted); margin-top: .5rem; }
+.post-body h3.bio-label { font-size: .95rem; font-weight: 650; color: var(--muted); margin: 1.4rem 0 .5rem; }
+.bio-copy { border: 1px solid var(--rule); border-radius: 6px; padding: .9rem 1.1rem; margin: 0 0 1.2rem; }
+.bio-copy p:last-child { margin-bottom: 0; }
+.post-body .talk-history { padding-left: 0; }
 
 /* Posts */
 .post-header { margin-bottom: 2.4rem; }
