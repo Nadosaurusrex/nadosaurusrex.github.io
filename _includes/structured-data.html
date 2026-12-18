@@ -1,0 +1,151 @@
+{%- comment -%}
+  The site's schema.org graph, one JSON-LD block per page.
+  Every page carries the same WebSite and the same Person, each with a stable @id,
+  so search engines read one entity for "Nadir Mohamed" wherever they land.
+  Then one node for the page itself: the home page (Person as main entity),
+  About (ProfilePage), an essay (BlogPosting) or the talk (WebPage about an Event).
+  The facts come from _config.yml (title, description, person, social) and the
+  page's own front matter.
+{%- endcomment -%}
+{%- assign home = '/' | absolute_url -%}
+{%- capture person_id %}{{ home }}#person{% endcapture -%}
+{%- capture website_id %}{{ home }}#website{% endcapture -%}
+{%- assign page_url = page.url | absolute_url -%}
+{%- assign page_desc = page.description | default: site.description -%}
+{%- assign page_lang = page.lang | default: site.lang | default: 'en' -%}
+{%- if page.image %}{% assign page_image = page.image | absolute_url %}{% endif -%}
+{%- assign is_essay = false -%}
+{%- if page.collection == 'posts' or page.collection == 'translations' %}{% assign is_essay = true %}{% endif -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": {{ website_id | jsonify }},
+      "url": {{ home | jsonify }},
+      "name": {{ site.title | jsonify }},
+      "description": {{ site.description | jsonify }},
+      "inLanguage": {{ site.lang | default: 'en' | jsonify }},
+      "author": {"@id": {{ person_id | jsonify }}},
+      "publisher": {"@id": {{ person_id | jsonify }}}
+    },
+    {
+      "@type": "Person",
+      "@id": {{ person_id | jsonify }},
+      "name": {{ site.social.name | default: site.author | jsonify }},
+      "url": {{ home | jsonify }},
+      "description": {{ site.description | jsonify }},
+      "jobTitle": {{ site.person.job_title | jsonify }},
+      "worksFor": {"@type": "Organization", "name": {{ site.person.works_for | jsonify }}, "url": {{ site.person.works_for_url | jsonify }}},
+      "homeLocation": {"@type": "Place", "name": {{ site.person.home_location | jsonify }}},
+      "alumniOf": {"@type": "CollegeOrUniversity", "name": {{ site.person.alumni_of | jsonify }}},
+      "image": {"@type": "ImageObject", "url": {{ site.person.image | absolute_url | jsonify }}, "width": {{ site.person.image_width | jsonify }}, "height": {{ site.person.image_height | jsonify }}},
+      "sameAs": {{ site.social.links | jsonify }},
+      "mainEntityOfPage": {{ home | jsonify }}
+    }
+{%- if page.url == '/' %},
+    {
+      "@type": "WebPage",
+      "@id": {{ page_url | append: '#webpage' | jsonify }},
+      "url": {{ page_url | jsonify }},
+      "name": {{ site.title | jsonify }},
+      "description": {{ page_desc | jsonify }},
+      "inLanguage": {{ page_lang | jsonify }},
+      "isPartOf": {"@id": {{ website_id | jsonify }}},
+      "about": {"@id": {{ person_id | jsonify }}},
+      "mainEntity": {"@id": {{ person_id | jsonify }}}
+    }
+{%- elsif page.url == '/about/' %},
+    {
+      "@type": "ProfilePage",
+      "@id": {{ page_url | append: '#webpage' | jsonify }},
+      "url": {{ page_url | jsonify }},
+      "name": {{ page.title | append: ' | ' | append: site.title | jsonify }},
+      "description": {{ page_desc | jsonify }},
+      "inLanguage": {{ page_lang | jsonify }},
+      "isPartOf": {"@id": {{ website_id | jsonify }}},
+      "about": {"@id": {{ person_id | jsonify }}},
+      "mainEntity": {"@id": {{ person_id | jsonify }}}
+    }
+{%- elsif page.event %},
+    {
+      "@type": "WebPage",
+      "@id": {{ page_url | append: '#webpage' | jsonify }},
+      "url": {{ page_url | jsonify }},
+      "name": {{ page.title | jsonify }},
+      "description": {{ page_desc | jsonify }},
+      "inLanguage": {{ page_lang | jsonify }},
+      {%- if page_image %}
+      "primaryImageOfPage": {"@type": "ImageObject", "url": {{ page_image | jsonify }}},
+      {%- endif %}
+      "isPartOf": {"@id": {{ website_id | jsonify }}},
+      "author": {"@type": "Person", "@id": {{ person_id | jsonify }}, "name": {{ site.author | jsonify }}, "url": {{ home | jsonify }}},
+      "about": {"@id": {{ page_url | append: '#event' | jsonify }}},
+      "mainEntity": {"@id": {{ page_url | append: '#event' | jsonify }}},
+      "relatedLink": {{ page.event.page | jsonify }}
+    },
+    {
+      "@type": "Event",
+      "@id": {{ page_url | append: '#event' | jsonify }},
+      "name": {{ page.event.name | jsonify }},
+      "description": {{ page_desc | jsonify }},
+      "startDate": {{ page.event.start_date | jsonify }},
+      {%- if page.event.end_date %}
+      "endDate": {{ page.event.end_date | jsonify }},
+      {%- endif %}
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": {
+        "@type": "Place",
+        "name": {{ page.event.venue | jsonify }},
+        "address": {"@type": "PostalAddress", "addressLocality": {{ page.event.locality | jsonify }}, "addressCountry": {{ page.event.country | jsonify }}}
+      },
+      {%- if page_image %}
+      "image": {{ page_image | jsonify }},
+      {%- endif %}
+      "url": {{ page_url | jsonify }},
+      "performer": {"@type": "Person", "@id": {{ person_id | jsonify }}, "name": {{ site.author | jsonify }}, "url": {{ home | jsonify }}},
+      "organizer": {"@type": "Organization", "name": {{ page.event.series | jsonify }}, "url": {{ page.event.series_url | jsonify }}}
+    }
+{%- elsif is_essay %}
+{%- if page.translation and page.ref %}{% assign original = site.posts | where: "ref", page.ref | first %}{% endif %}
+{%- assign versions_out = '' | split: '' %}
+{%- if page.ref and page.translation != true %}{% assign versions_out = site.translations | where: "ref", page.ref %}{% endif %},
+    {
+      "@type": "BlogPosting",
+      "@id": {{ page_url | append: '#article' | jsonify }},
+      "url": {{ page_url | jsonify }},
+      "mainEntityOfPage": {{ page_url | jsonify }},
+      "headline": {{ page.title | jsonify }},
+      "description": {{ page_desc | jsonify }},
+      "inLanguage": {{ page_lang | jsonify }},
+      "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+      "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
+      {%- if page_image %}
+      "image": {{ page_image | jsonify }},
+      {%- endif %}
+      {%- if original %}
+      "translationOfWork": {"@id": {{ original.url | absolute_url | append: '#article' | jsonify }}},
+      {%- endif %}
+      {%- if versions_out.size > 0 %}
+      "workTranslation": [{% for v in versions_out %}{"@id": {{ v.url | absolute_url | append: '#article' | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+      {%- endif %}
+      "isPartOf": {"@id": {{ website_id | jsonify }}},
+      "author": {"@type": "Person", "@id": {{ person_id | jsonify }}, "name": {{ site.author | jsonify }}, "url": {{ home | jsonify }}},
+      "publisher": {"@id": {{ person_id | jsonify }}}
+    }
+{%- elsif page.url != '/404.html' %},
+    {
+      "@type": "WebPage",
+      "@id": {{ page_url | append: '#webpage' | jsonify }},
+      "url": {{ page_url | jsonify }},
+      "name": {{ page.title | default: site.title | jsonify }},
+      "description": {{ page_desc | jsonify }},
+      "inLanguage": {{ page_lang | jsonify }},
+      "isPartOf": {"@id": {{ website_id | jsonify }}},
+      "author": {"@id": {{ person_id | jsonify }}}
+    }
+{%- endif %}
+  ]
+}
+</script>
