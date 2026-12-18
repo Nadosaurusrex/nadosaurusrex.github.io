@@ -76,7 +76,6 @@
       "name": {{ page.title | jsonify }},
       "description": {{ page_desc | jsonify }},
       "inLanguage": {{ page_lang | jsonify }},
-      "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
       {%- if page_image %}
       "primaryImageOfPage": {"@type": "ImageObject", "url": {{ page_image | jsonify }}},
       {%- endif %}
@@ -92,6 +91,9 @@
       "name": {{ page.event.name | jsonify }},
       "description": {{ page_desc | jsonify }},
       "startDate": {{ page.event.start_date | jsonify }},
+      {%- if page.event.end_date %}
+      "endDate": {{ page.event.end_date | jsonify }},
+      {%- endif %}
       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
       "location": {
         "@type": "Place",
@@ -106,7 +108,9 @@
       "organizer": {"@type": "Organization", "name": {{ page.event.series | jsonify }}, "url": {{ page.event.series_url | jsonify }}}
     }
 {%- elsif is_essay %}
-{%- if page.translation and page.ref %}{% assign original = site.posts | where: "ref", page.ref | first %}{% endif %},
+{%- if page.translation and page.ref %}{% assign original = site.posts | where: "ref", page.ref | first %}{% endif %}
+{%- assign versions_out = '' | split: '' %}
+{%- if page.ref and page.translation != true %}{% assign versions_out = site.translations | where: "ref", page.ref %}{% endif %},
     {
       "@type": "BlogPosting",
       "@id": {{ page_url | append: '#article' | jsonify }},
@@ -116,11 +120,15 @@
       "description": {{ page_desc | jsonify }},
       "inLanguage": {{ page_lang | jsonify }},
       "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+      "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
       {%- if page_image %}
       "image": {{ page_image | jsonify }},
       {%- endif %}
       {%- if original %}
       "translationOfWork": {"@id": {{ original.url | absolute_url | append: '#article' | jsonify }}},
+      {%- endif %}
+      {%- if versions_out.size > 0 %}
+      "workTranslation": [{% for v in versions_out %}{"@id": {{ v.url | absolute_url | append: '#article' | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}],
       {%- endif %}
       "isPartOf": {"@id": {{ website_id | jsonify }}},
       "author": {"@type": "Person", "@id": {{ person_id | jsonify }}, "name": {{ site.author | jsonify }}, "url": {{ home | jsonify }}},

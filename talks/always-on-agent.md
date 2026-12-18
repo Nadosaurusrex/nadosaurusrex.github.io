@@ -9,9 +9,10 @@ image: /assets/img/talks/nadir-mohamed-build-it-summit-keynote.jpg
 # For the page's structured data (a schema.org Event):
 event:
   name: "An always-on agent is asleep most of the time"
-  start_date: "2026-12-03"
+  start_date: "2026-12-03T14:20:00+01:00"
+  end_date: "2026-12-03T14:40:00+01:00"
   venue: "CNIT Paris La Défense"
-  locality: "Paris"
+  locality: "Puteaux"
   country: "FR"
   series: "Build It Summit"
   series_url: "https://builditsummit.com/"
