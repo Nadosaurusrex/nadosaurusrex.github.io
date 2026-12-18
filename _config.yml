@@ -41,6 +41,22 @@ defaults:
   # for the sitemap.
   - scope: {path: "google81041ccd200ec72e.html"}
     values: {sitemap: false}
+  # og-cards:start  (written by tools/og_cards.py: each post's share image)
+  - scope: {path: "_posts/2026-01-24-laccesso-non-il-talento.md"}
+    values: {image: /assets/img/og/laccesso-non-il-talento.png}
+  - scope: {path: "_posts/2026-08-15-distribution-not-invention.md"}
+    values: {image: /assets/img/og/distribution-not-invention.png}
+  - scope: {path: "_posts/2026-08-19-the-spoon-not-the-machine.md"}
+    values: {image: /assets/img/og/the-spoon-not-the-machine.png}
+  - scope: {path: "_posts/2026-10-11-lintelligenza-che-sta-con-loro.md"}
+    values: {image: /assets/img/og/lintelligenza-che-sta-con-loro.png}
+  - scope: {path: "_posts/2026-10-25-di-villaggio-in-villaggio.md"}
+    values: {image: /assets/img/og/di-villaggio-in-villaggio.png}
+  - scope: {path: "_translations/from-village-to-village.md"}
+    values: {image: /assets/img/og/from-village-to-village.png}
+  - scope: {path: "_translations/the-intelligence-that-stays-with-them.md"}
+    values: {image: /assets/img/og/the-intelligence-that-stays-with-them.png}
+  # og-cards:end
 exclude:
   - tools/
   - posts/
