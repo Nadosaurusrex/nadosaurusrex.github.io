@@ -3,7 +3,7 @@
   Every page carries the same WebSite and the same Person, each with a stable @id,
   so search engines read one entity for "Nadir Mohamed" wherever they land.
   Then one node for the page itself: the home page (Person as main entity),
-  About (ProfilePage), an essay (BlogPosting) or the talk (WebPage about an Event).
+  About and Speaking (ProfilePage), an essay (BlogPosting) or the talk (WebPage about an Event).
   The facts come from _config.yml (title, description, person, social) and the
   page's own front matter.
 {%- endcomment -%}
@@ -56,7 +56,7 @@
       "about": {"@id": {{ person_id | jsonify }}},
       "mainEntity": {"@id": {{ person_id | jsonify }}}
     }
-{%- elsif page.url == '/about/' %},
+{%- elsif page.url == '/about/' or page.url == '/speaking/' %},
     {
       "@type": "ProfilePage",
       "@id": {{ page_url | append: '#webpage' | jsonify }},

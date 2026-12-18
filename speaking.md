@@ -61,33 +61,3 @@ AI is now on the phone most people already own, it answers in their language, an
     <span class="plain-list-meta">18 Nov 2026</span>
   </li>
 </ul>
-
-{%- comment -%}
-  Structured data for this page. Pull request 8 (not merged when this page was
-  written) adds one site-wide graph with the Person under the id
-  https://nadirmohamed.com/#person and sets site.person in _config.yml. Until that
-  is merged, this block describes the page as a profile of that same Person, with
-  the same id and the same sameAs links. Once site.person exists, this block writes
-  nothing, so the page never carries two descriptions of the Person.
-{%- endcomment -%}
-{%- unless site.person %}
-{%- assign home = '/' | absolute_url %}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  "@id": {{ page.url | absolute_url | append: '#webpage' | jsonify }},
-  "url": {{ page.url | absolute_url | jsonify }},
-  "name": {{ page.title | append: ' | ' | append: site.title | jsonify }},
-  "description": {{ page.description | jsonify }},
-  "inLanguage": "en",
-  "mainEntity": {
-    "@type": "Person",
-    "@id": {{ home | append: '#person' | jsonify }},
-    "name": {{ site.social.name | default: site.author | jsonify }},
-    "url": {{ home | jsonify }},
-    "sameAs": {{ site.social.links | jsonify }}
-  }
-}
-</script>
-{%- endunless %}
