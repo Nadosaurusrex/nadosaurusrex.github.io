@@ -2,11 +2,15 @@
 """
 og_cards.py - make the share image (og:image / twitter:image) of every post.
 
-Each post and each English version gets assets/img/og/<slug>.png, 1200x630, in the
+Each post and each translation gets assets/img/og/<slug>.png, 1200x630, in the
 look of the original card: the ladder illustration (tools/og/background.png, the old
 card with its text removed), the title in Source Serif 4, nadirmohamed.com in Inter.
+When two versions of an essay share a slug (the Italian version of "Access, not talent."
+keeps the address /it/p/laccesso-non-il-talento/), the second one's image gets its
+language added: <slug>-it.png.
 assets/img/og/card.png is the default for every other page: "Access", the writing
-tagline, and nadirmohamed.com.
+tagline, and nadirmohamed.com. assets/img/og/card-it.png is the same card with the
+Italian tagline from _data/i18n.yml, for the Italian pages under it/.
 
 The script also rewrites the block between "# og-cards:start" and "# og-cards:end"
 in _config.yml, so each post's page points to its own image.
@@ -192,10 +196,18 @@ def title_card(title: str, path: str) -> None:
 def default_card(name: str, tagline: str, path: str) -> None:
     big = serif(150)
     small = font("serif", 44, 500, 36)
-    # The tagline goes on two lines, after its first sentence, to stay clear of the ladder.
+    # The tagline goes on two lines, after its first sentence, to stay clear of the ladder;
+    # a sentence too wide for that space (the Italian one) is split again, as evenly as it goes.
     parts = re.split(r"(?<=[.!?])\s+", tagline, maxsplit=1) if tagline else []
+    lines = []
+    for part in parts:
+        for n in range(1, len(part.split()) + 1):
+            fits = [c for c in candidate_lines(part, n) if max(small.getlength(x) for x in c) <= MAX_RIGHT - LEFT]
+            if fits:
+                lines += min(fits, key=lambda c: max(small.getlength(x) for x in c))
+                break
     spec = [(name, big, 250, CREAM, 0)]
-    spec += [(part, small, 330 + i * 54, CREAM, 0) for i, part in enumerate(parts)]
+    spec += [(line, small, 330 + i * 54, CREAM, 0) for i, line in enumerate(lines)]
     draw_card(spec + [address_spec()], path)
 
 
@@ -218,6 +230,7 @@ def front_matter(path: str) -> dict:
 def pages():
     """(source path relative to the site, title, slug) for every post and translation."""
     out = []
+    taken = set()
     for folder in ("_posts", "_translations"):
         d = os.path.join(ROOT, folder)
         for name in sorted(os.listdir(d)):
@@ -230,8 +243,20 @@ def pages():
             slug = fm.get("slug") or stem
             if fm.get("permalink"):
                 slug = fm["permalink"].strip("/").split("/")[-1]
+            if slug in taken:
+                slug = "%s-%s" % (slug, fm.get("lang") or "en")
+            taken.add(slug)
             out.append(("%s/%s" % (folder, name), fm.get("title") or stem, slug))
     return out
+
+
+def italian_tagline() -> str:
+    """writing_tagline under it: in _data/i18n.yml (read with a pattern: no YAML module needed)."""
+    with open(os.path.join(ROOT, "_data", "i18n.yml"), encoding="utf-8") as fh:
+        text = fh.read()
+    part = text.split("\nit:", 1)[1] if "\nit:" in text else ""
+    m = re.search(r'^  writing_tagline:\s*"(.*?)"\s*$', part, re.M)
+    return m.group(1) if m else ""
 
 
 def config_value(key: str) -> str:
@@ -267,6 +292,10 @@ def main() -> int:
     tagline = config_value("writing_tagline")
     default_card(name, typographic(tagline), os.path.join(OUT_DIR, "card.png"))
     print("  /assets/img/og/card.png  <- default (%s)" % name)
+    tagline_it = italian_tagline()
+    if tagline_it:
+        default_card(name, typographic(tagline_it), os.path.join(OUT_DIR, "card-it.png"))
+        print("  /assets/img/og/card-it.png  <- Italian default (%s)" % name)
     write_config(entries)
     print("_config.yml: %d post images set" % len(entries))
     return 0

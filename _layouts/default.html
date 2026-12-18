@@ -1,36 +1,51 @@
+{%- comment -%}
+  Every page is in English or Italian (page.lang; English by default, see _config.yml).
+  Its other-language version is the page or essay with the same `ref`. The header links
+  to it with one plain link, written in that language; a page with no version in the
+  other language links to the other language's home page instead. Nothing here guesses
+  the reader's language or redirects: the reader chooses.
+{%- endcomment -%}
+{%- assign lang = page.lang | default: site.lang -%}
+{%- if lang == "it" %}{% assign other_lang = "en" %}{% else %}{% assign other_lang = "it" %}{% endif -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- assign other_t = site.data.i18n[other_lang] -%}
+{%- assign versions = "" | split: "" -%}
+{%- if page.ref %}{% assign versions = site.pages | concat: site.posts | concat: site.translations | where: "ref", page.ref | sort: "lang" %}{% endif -%}
+{%- assign other_version = versions | where: "lang", other_lang | first -%}
+{%- assign default_version = versions | where: "lang", site.lang | first -%}
 <!doctype html>
-<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
+<html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  {%- comment -%} jekyll-seo-tag's tags, minus its JSON-LD block: the site's own graph follows. {%- endcomment -%}
+  {%- comment -%} jekyll-seo-tag's tags, minus its JSON-LD block: the site's own graph follows.
+  It takes the home page's title from site.tagline, which is English: an Italian page gets the Italian one. {%- endcomment -%}
   {%- capture seo_tags %}{% seo %}{% endcapture %}
+  {%- if t.tagline != site.tagline %}{% assign seo_tags = seo_tags | replace: site.tagline, t.tagline %}{% endif %}
   {{ seo_tags | split: '<script type="application/ld+json">' | first | strip }}
   {% include structured-data.html %}
   <link rel="preload" href="{{ '/assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
-  {% feed_meta %}
-  {%- if page.ref %}
-  {%- assign versions = site.posts | concat: site.translations | where: "ref", page.ref %}
+  <link type="application/atom+xml" rel="alternate" href="{{ t.feed | absolute_url }}" title="{{ site.title | escape }}">
   {%- if versions.size > 1 %}
   {%- for v in versions %}
   <link rel="alternate" hreflang="{{ v.lang }}" href="{{ v.url | absolute_url }}">
-  {%- unless v.translation %}
-  <link rel="alternate" hreflang="x-default" href="{{ v.url | absolute_url }}">
-  {%- endunless %}
   {%- endfor %}
+  {%- if default_version %}
+  <link rel="alternate" hreflang="x-default" href="{{ default_version.url | absolute_url }}">
   {%- endif %}
   {%- endif %}
 </head>
 <body>
   <header class="site-header">
     <div class="wrap">
-      {% unless page.url == '/' %}<a class="site-title" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>{% endunless %}
+      {% unless page.ref == 'home' %}<a class="site-title" href="{{ t.home | relative_url }}">{{ site.title | escape }}</a>{% endunless %}
       <nav class="site-nav">
-        <a href="{{ '/writing/' | relative_url }}">Writing</a>
-        <a href="{{ '/about/' | relative_url }}">About</a>
+        <a href="{{ t.writing | relative_url }}">{{ t.nav_writing }}</a>
+        <a href="{{ t.about | relative_url }}">{{ t.nav_about }}</a>
+        <a class="lang-link" href="{{ other_version.url | default: other_t.home | relative_url }}" hreflang="{{ other_lang }}" lang="{{ other_lang }}">{{ other_t.name }}</a>
       </nav>
     </div>
   </header>
@@ -40,7 +55,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <span>&copy; {{ site.time | date: '%Y' }} {{ site.author | escape }}</span>
-      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      <a href="{{ t.feed | relative_url }}">RSS</a>
     </div>
   </footer>
   <script data-goatcounter="https://access.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

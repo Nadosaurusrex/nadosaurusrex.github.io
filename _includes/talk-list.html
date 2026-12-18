@@ -1,0 +1,18 @@
+{%- comment -%}
+  The talks in _data/talks.yml, in the page's language:
+  [include talk-list.html lang=lang class="talk-history"]
+{%- endcomment -%}
+<ul class="plain-list{% if include.class %} {{ include.class }}{% endif %}">
+  {%- for talk in site.data.talks %}
+  {%- assign tl_link = talk.link[include.lang] | default: talk.link.en %}
+  <li>
+    <div class="post-list-main">
+      <a class="post-link" href="{% if tl_link contains '://' %}{{ tl_link }}{% else %}{{ tl_link | relative_url }}{% endif %}">
+        <span class="post-list-title"{% if talk.title_lang and talk.title_lang != include.lang %} lang="{{ talk.title_lang }}"{% endif %}>{{ talk.title | escape }}</span>
+        <span class="post-list-sub">{{ talk.where[include.lang] | default: talk.where.en | escape }}</span>
+      </a>
+    </div>
+    <span class="plain-list-meta">{% include date.html date=talk.date lang=include.lang style="short" %}</span>
+  </li>
+  {%- endfor %}
+</ul>

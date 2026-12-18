@@ -1,0 +1,9 @@
+{%- comment -%}
+  A date in the page's language: [include date.html date=page.date lang=lang] gives
+  "3 December 2026" or "3 dicembre 2026"; style="short" gives "3 Dec 2026" or "3 dic 2026".
+  Month names come from _data/i18n.yml, since Jekyll's date filter knows only English.
+{%- endcomment -%}
+{%- assign d_t = site.data.i18n[include.lang] | default: site.data.i18n[site.lang] -%}
+{%- assign d_m = include.date | date: "%-m" | minus: 1 -%}
+{%- if include.style == "short" %}{% assign d_months = d_t.months_short %}{% else %}{% assign d_months = d_t.months %}{% endif -%}
+{{ include.date | date: "%-d" }} {{ d_months[d_m] }} {{ include.date | date: "%Y" }}

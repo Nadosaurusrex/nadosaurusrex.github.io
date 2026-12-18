@@ -6,6 +6,10 @@ description: "Nadir Mohamed works on Applied AI at Anthropic in London and write
 writing_title: "Access"
 writing_tagline: "Talent is everywhere. What's rare is a way in."
 author: "Nadir Mohamed"
+# The site is in English and Italian: every page and essay exists in both, joined by a
+# shared `ref` in front matter. English is the default and is at the root; Italian pages
+# are under /it/; a translated essay is under /en/p/ or /it/p/. The words of each
+# language are in _data/i18n.yml, which says how the two are linked.
 lang: en
 # url/baseurl are filled in by the setup; GitHub Pages also sets url automatically.
 url: "https://nadirmohamed.com"
@@ -36,7 +40,11 @@ defaults:
   - scope: {path: "", type: translations}
     values: {layout: post}
   - scope: {path: ""}
-    values: {layout: default, image: /assets/img/og/card.png}
+    values: {layout: default, image: /assets/img/og/card.png, lang: en}
+  # Italian pages (under it/) share the Italian default card. Their language is set in
+  # each page's own front matter (lang: it), with a `ref` naming its English twin.
+  - scope: {path: "it"}
+    values: {image: /assets/img/og/card-it.png}
   # The Google Search Console verification file must stay served, but is not a page
   # for the sitemap.
   - scope: {path: "google81041ccd200ec72e.html"}
@@ -54,6 +62,12 @@ defaults:
     values: {image: /assets/img/og/di-villaggio-in-villaggio.png}
   - scope: {path: "_translations/from-village-to-village.md"}
     values: {image: /assets/img/og/from-village-to-village.png}
+  - scope: {path: "_translations/il-mestolo-non-la-macchina.md"}
+    values: {image: /assets/img/og/il-mestolo-non-la-macchina.png}
+  - scope: {path: "_translations/la-distribuzione-non-linvenzione.md"}
+    values: {image: /assets/img/og/la-distribuzione-non-linvenzione.png}
+  - scope: {path: "_translations/laccesso-non-il-talento.md"}
+    values: {image: /assets/img/og/laccesso-non-il-talento-it.png}
   - scope: {path: "_translations/the-intelligence-that-stays-with-them.md"}
     values: {image: /assets/img/og/the-intelligence-that-stays-with-them.png}
   # og-cards:end

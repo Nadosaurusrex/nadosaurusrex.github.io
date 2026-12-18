@@ -1,0 +1,36 @@
+---
+layout: default
+---
+{%- comment -%}
+  The home page, in English (index.html) or Italian (it/index.html). The page itself
+  holds only the bio; the latest-essay line, the essays, the talks and the links are
+  the same in both languages and come from here.
+{%- endcomment -%}
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- include essays-in.html lang=lang -%}
+<section class="hero">
+  <h1 class="hero-name">Nadir Mohamed</h1>
+  {%- assign latest = essays.first %}
+  {%- if latest %}
+  <p class="hero-latest">{{ site.writing_title }}: <a href="{{ latest.url | relative_url }}" data-goatcounter-click="home-latest:{{ latest.url | relative_url }}"{% if latest.lang != lang %} lang="{{ latest.lang }}"{% endif %}>{{ latest.title | escape }}</a> <time class="post-list-date" datetime="{{ latest.date | date_to_xmlschema }}">{% include date.html date=latest.date lang=lang style="short" %}</time> · <a href="{{ t.writing | relative_url }}" data-goatcounter-click="home-all-writing{% if lang != site.lang %}:{{ t.writing | relative_url }}{% endif %}">{{ t.all_writing | replace: " ", "&nbsp;" }}</a></p>
+  {%- endif %}
+  {{ content }}
+</section>
+
+<section class="home-section">
+  <h2 class="section-title">{{ t.nav_writing }}</h2>
+  {% include essay-list.html lang=lang limit=5 %}
+  {% if essays.size > 5 %}<p class="section-more"><a href="{{ t.writing | relative_url }}">{{ t.all_writing }}</a></p>{% endif %}
+</section>
+
+<section class="home-section">
+  <h2 class="section-title">{{ t.talks }}</h2>
+  {% include talk-list.html lang=lang %}
+  <p class="section-more"><a href="{{ t.speaking | relative_url }}">{{ t.for_organisers }}</a></p>
+</section>
+
+<section class="home-section home-links">
+  <a href="https://www.linkedin.com/in/nadosaurusrex" rel="me">linkedin</a>
+  <a href="https://github.com/Nadosaurusrex" rel="me">github</a>
+</section>

@@ -1,0 +1,8 @@
+---
+layout: null
+permalink: /it/feed.xml
+sitemap: false
+lang: it
+---
+{%- comment -%} The Italian feed. The English one is feed.xml; both come from _includes/atom-feed.xml. {%- endcomment -%}
+{% include atom-feed.xml lang="it" %}

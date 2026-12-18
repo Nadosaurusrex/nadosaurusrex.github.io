@@ -3,6 +3,7 @@ layout: page
 title: Speaking
 description: "Nadir Mohamed's page for event organisers: a short bio to copy, the talks he gives, and the talks he has given."
 permalink: /speaking/
+ref: speaking
 image: /assets/img/talks/nadir-mohamed-build-it-summit-keynote.jpg
 ---
 
@@ -41,23 +42,4 @@ AI is now on the phone most people already own, it answers in their language, an
 
 ## Past talks
 
-<ul class="plain-list talk-history">
-  <li>
-    <div class="post-list-main">
-      <a class="post-link" href="{{ '/talks/always-on-agent/' | relative_url }}">
-        <span class="post-list-title">An always-on agent is asleep most of the time</span>
-        <span class="post-list-sub">Keynote, Build It Summit, Paris</span>
-      </a>
-    </div>
-    <span class="plain-list-meta">3 Dec 2026</span>
-  </li>
-  <li>
-    <div class="post-list-main">
-      <a class="post-link" href="https://www.nnit.com/insights/online-events/webinar-scaling-ai-means-changing-the-process-with-nnit-and-anthropic">
-        <span class="post-list-title">Scaling AI means changing the process</span>
-        <span class="post-list-sub">Webinar with NNIT, online</span>
-      </a>
-    </div>
-    <span class="plain-list-meta">18 Nov 2026</span>
-  </li>
-</ul>
+{% include talk-list.html lang=page.lang class="talk-history" %}

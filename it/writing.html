@@ -1,0 +1,13 @@
+---
+layout: default
+title: Access
+description: "Access: saggi di Nadir Mohamed su chi ha un modo per entrare quando arriva l'AI."
+permalink: /it/writing/
+lang: it
+ref: writing
+---
+<section class="intro">
+  <h1 class="section-title section-title-page">{{ site.writing_title | escape }}</h1>
+  <p>{{ site.data.i18n[page.lang].writing_tagline | escape }}</p>
+</section>
+{% include essay-list.html lang=page.lang %}

@@ -4,6 +4,8 @@ title: "Distribution, not invention."
 subtitle: "We now have the tools. The question is who gets handed them."
 description: "We now have the tools. The question is who gets handed them."
 date: 2026-08-15 14:39:12 +0000
+lang: en
+ref: distribution-not-invention
 ---
 
 In January I wrote that talent isn’t rare and access is. I still believe it, but I’ve started to think the sentence was missing a piece. The tool has been invented, and that part is done. What I’m less sure about is whether the tool existing means people have it. The more I look, the more those seem like two different things.
