@@ -94,6 +94,7 @@ img, video { max-width: 100%; height: auto; }
 .post-body sup { line-height: 0; }
 .post-footer { margin-top: 3.5rem; font-size: .9rem; color: var(--muted); }
 .post-footer .origin { margin: 0 0 1rem; }
+.post-follow { margin: 0 0 1.5rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
 .post-nav { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .post-nav a { text-decoration: none; max-width: 48%; }
 .post-nav .next { margin-left: auto; text-align: right; }
@@ -109,4 +110,4 @@ img, video { max-width: 100%; height: auto; }
   .post-title { font-size: 1.8rem; }
   .post-list li, .plain-list li { flex-direction: column; gap: .15rem; }
 }
-@media print { .site-header nav, .site-footer, .post-nav { display: none; } body { background: #fff; color: #000; } }
+@media print { .site-header nav, .site-footer, .post-follow, .post-nav { display: none; } body { background: #fff; color: #000; } }
