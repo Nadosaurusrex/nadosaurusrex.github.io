@@ -6,6 +6,16 @@ date: 2026-12-03 14:20:00 +0100
 permalink: /talks/always-on-agent/
 description: "Nadir Mohamed's keynote at Build It Summit, Paris, 3 December 2026: an agent can be available all day without running its model all day."
 image: /assets/img/talks/nadir-mohamed-build-it-summit-keynote.jpg
+# For the page's structured data (a schema.org Event):
+event:
+  name: "An always-on agent is asleep most of the time"
+  start_date: "2026-12-03"
+  venue: "CNIT Paris La Défense"
+  locality: "Paris"
+  country: "FR"
+  series: "Build It Summit"
+  series_url: "https://builditsummit.com/"
+  page: "https://builditsummit.com/speakers/#nadir-mohamed"
 ---
 
 <figure class="talk-photo">

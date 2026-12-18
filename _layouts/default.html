@@ -4,7 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  {% seo %}
+  {%- comment -%} jekyll-seo-tag's tags, minus its JSON-LD block: the site's own graph follows. {%- endcomment -%}
+  {%- capture seo_tags %}{% seo %}{% endcapture %}
+  {{ seo_tags | split: '<script type="application/ld+json">' | first | strip }}
+  {% include structured-data.html %}
   <link rel="preload" href="{{ '/assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">

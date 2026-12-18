@@ -37,6 +37,10 @@ defaults:
     values: {layout: post}
   - scope: {path: ""}
     values: {layout: default, image: /assets/img/og/card.png}
+  # The Google Search Console verification file must stay served, but is not a page
+  # for the sitemap.
+  - scope: {path: "google81041ccd200ec72e.html"}
+    values: {sitemap: false}
 exclude:
   - tools/
   - posts/
@@ -52,8 +56,22 @@ exclude:
 webmaster_verifications:
   google: vXF10ReIlY4i7WWEmc1wnZA4Mf8O-CELhpE5cZjtRxo
 
-# ---- Identity for search engines (added 2026-12-17) ----
-# jekyll-seo-tag turns this into a schema.org Person with sameAs links on the home page.
+# ---- Identity for search engines (added 2026-12-17, joined up 2026-12-18) ----
+# One schema.org Person for the whole site, written by _includes/structured-data.html
+# into every page's JSON-LD under the stable id https://nadirmohamed.com/#person.
+# The home page, About, every essay and the talk all point to that id.
+# jekyll-seo-tag still writes the title, description and preview-card tags, but its
+# own JSON-LD block is left out (see _layouts/default.html) so there is one graph only.
+# The links below are the Person's sameAs: profiles that are this same person.
+person:
+  job_title: "Member of Technical Staff, Applied AI"
+  works_for: "Anthropic"
+  works_for_url: "https://www.anthropic.com/"
+  home_location: "London"
+  alumni_of: "Politecnico di Milano"
+  image: /assets/img/talks/nadir-mohamed-build-it-summit-keynote.jpg
+  image_width: 1456
+  image_height: 819
 social:
   name: "Nadir Mohamed"
   links:
