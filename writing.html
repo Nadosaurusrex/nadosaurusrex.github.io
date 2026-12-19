@@ -3,28 +3,10 @@ layout: default
 title: Access
 description: "Access: essays by Nadir Mohamed on who gets a way in when AI arrives."
 permalink: /writing/
+ref: writing
 ---
 <section class="intro">
   <h1 class="section-title section-title-page">{{ site.writing_title | escape }}</h1>
-  <p>{{ site.writing_tagline | escape }}</p>
+  <p>{{ site.data.i18n[page.lang].writing_tagline | escape }}</p>
 </section>
-<ul class="post-list">
-  {%- for post in site.posts %}
-  <li>
-    <div class="post-list-main">
-      <a class="post-link" href="{{ post.url | relative_url }}"{% if post.lang %} lang="{{ post.lang }}"{% endif %}>
-        <span class="post-list-title">{{ post.title | escape }}</span>
-        {% if post.subtitle %}<span class="post-list-sub">{{ post.subtitle | escape }}</span>{% endif %}
-      </a>
-      {%- if post.ref %}
-      {%- assign versions = site.translations | where: "ref", post.ref %}
-      {%- for v in versions %}
-      <a class="post-list-alt" href="{{ v.url | relative_url }}" hreflang="{{ v.lang }}" lang="{{ v.lang }}">{% if v.lang == "it" %}Leggi in italiano{% else %}Read in English{% endif %}: {{ v.title | escape }}</a>
-      {%- endfor %}
-      {%- endif %}
-    </div>
-    <time class="post-list-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time>
-  </li>
-  {%- endfor %}
-</ul>
-{% if site.posts.size == 0 %}<p class="empty">No posts yet.</p>{% endif %}
+{% include essay-list.html lang=page.lang %}

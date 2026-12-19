@@ -4,6 +4,8 @@ title: "Access, not talent."
 subtitle: "I don’t believe talent is rare."
 description: "I don’t believe talent is rare. I believe access is."
 date: 2026-01-24 21:06:29 +0000
+lang: en
+ref: laccesso-non-il-talento
 ---
 
 I don’t believe talent is rare. I believe access is.

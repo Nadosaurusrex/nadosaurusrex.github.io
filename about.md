@@ -3,6 +3,7 @@ layout: page
 title: About
 description: "Nadir Mohamed: aerospace engineer from Milan, now in London, working at Anthropic and writing Access."
 permalink: /about/
+ref: about
 ---
 
 Talent is everywhere. What's rare is a way in.

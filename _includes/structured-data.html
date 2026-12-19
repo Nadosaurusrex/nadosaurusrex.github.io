@@ -1,11 +1,16 @@
 {%- comment -%}
   The site's schema.org graph, one JSON-LD block per page.
   Every page carries the same WebSite and the same Person, each with a stable @id,
-  so search engines read one entity for "Nadir Mohamed" wherever they land.
+  so search engines read one entity for "Nadir Mohamed" wherever they land, in English
+  or in Italian: the Person node is the same, word for word, on every page.
   Then one node for the page itself: the home page (Person as main entity),
   About and Speaking (ProfilePage), an essay (BlogPosting) or the talk (WebPage about an Event).
+  Pages are matched by their `ref`, so each language's version gets the same kind of node.
+  The talk's Event is one entity in both languages: its @id and facts come from the
+  English page's front matter, which the Italian page does not repeat.
   The facts come from _config.yml (title, description, person, social) and the
-  page's own front matter.
+  page's own front matter. `versions` (the page's versions by language) is set by
+  _layouts/default.html.
 {%- endcomment -%}
 {%- assign home = '/' | absolute_url -%}
 {%- capture person_id %}{{ home }}#person{% endcapture -%}
@@ -15,6 +20,7 @@
 {%- assign page_lang = page.lang | default: site.lang | default: 'en' -%}
 {%- if page.image %}{% assign page_image = page.image | absolute_url %}{% endif -%}
 {%- assign is_essay = false -%}
+{%- assign event_page = versions | where: "lang", site.lang | first | default: page -%}
 {%- if page.collection == 'posts' or page.collection == 'translations' %}{% assign is_essay = true %}{% endif -%}
 <script type="application/ld+json">
 {
@@ -26,7 +32,7 @@
       "url": {{ home | jsonify }},
       "name": {{ site.title | jsonify }},
       "description": {{ site.description | jsonify }},
-      "inLanguage": {{ site.lang | default: 'en' | jsonify }},
+      "inLanguage": ["en", "it"],
       "author": {"@id": {{ person_id | jsonify }}},
       "publisher": {"@id": {{ person_id | jsonify }}}
     },
@@ -44,7 +50,7 @@
       "sameAs": {{ site.social.links | jsonify }},
       "mainEntityOfPage": {{ home | jsonify }}
     }
-{%- if page.url == '/' %},
+{%- if page.ref == 'home' %},
     {
       "@type": "WebPage",
       "@id": {{ page_url | append: '#webpage' | jsonify }},
@@ -56,7 +62,7 @@
       "about": {"@id": {{ person_id | jsonify }}},
       "mainEntity": {"@id": {{ person_id | jsonify }}}
     }
-{%- elsif page.url == '/about/' or page.url == '/speaking/' %},
+{%- elsif page.ref == 'about' or page.ref == 'speaking' %},
     {
       "@type": "ProfilePage",
       "@id": {{ page_url | append: '#webpage' | jsonify }},
@@ -68,7 +74,10 @@
       "about": {"@id": {{ person_id | jsonify }}},
       "mainEntity": {"@id": {{ person_id | jsonify }}}
     }
-{%- elsif page.event %},
+{%- elsif event_page.event %}
+{%- assign event_url = event_page.url | absolute_url %}
+{%- assign event_desc = event_page.description | default: page_desc %}
+{%- if event_page.image %}{% assign event_image = event_page.image | absolute_url %}{% endif %},
     {
       "@type": "WebPage",
       "@id": {{ page_url | append: '#webpage' | jsonify }},
@@ -81,31 +90,31 @@
       {%- endif %}
       "isPartOf": {"@id": {{ website_id | jsonify }}},
       "author": {"@type": "Person", "@id": {{ person_id | jsonify }}, "name": {{ site.author | jsonify }}, "url": {{ home | jsonify }}},
-      "about": {"@id": {{ page_url | append: '#event' | jsonify }}},
-      "mainEntity": {"@id": {{ page_url | append: '#event' | jsonify }}},
-      "relatedLink": {{ page.event.page | jsonify }}
+      "about": {"@id": {{ event_url | append: '#event' | jsonify }}},
+      "mainEntity": {"@id": {{ event_url | append: '#event' | jsonify }}},
+      "relatedLink": {{ event_page.event.page | jsonify }}
     },
     {
       "@type": "Event",
-      "@id": {{ page_url | append: '#event' | jsonify }},
-      "name": {{ page.event.name | jsonify }},
-      "description": {{ page_desc | jsonify }},
-      "startDate": {{ page.event.start_date | jsonify }},
-      {%- if page.event.end_date %}
-      "endDate": {{ page.event.end_date | jsonify }},
+      "@id": {{ event_url | append: '#event' | jsonify }},
+      "name": {{ event_page.event.name | jsonify }},
+      "description": {{ event_desc | jsonify }},
+      "startDate": {{ event_page.event.start_date | jsonify }},
+      {%- if event_page.event.end_date %}
+      "endDate": {{ event_page.event.end_date | jsonify }},
       {%- endif %}
       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
       "location": {
         "@type": "Place",
-        "name": {{ page.event.venue | jsonify }},
-        "address": {"@type": "PostalAddress", "addressLocality": {{ page.event.locality | jsonify }}, "addressCountry": {{ page.event.country | jsonify }}}
+        "name": {{ event_page.event.venue | jsonify }},
+        "address": {"@type": "PostalAddress", "addressLocality": {{ event_page.event.locality | jsonify }}, "addressCountry": {{ event_page.event.country | jsonify }}}
       },
-      {%- if page_image %}
-      "image": {{ page_image | jsonify }},
+      {%- if event_image %}
+      "image": {{ event_image | jsonify }},
       {%- endif %}
-      "url": {{ page_url | jsonify }},
+      "url": {{ event_url | jsonify }},
       "performer": {"@type": "Person", "@id": {{ person_id | jsonify }}, "name": {{ site.author | jsonify }}, "url": {{ home | jsonify }}},
-      "organizer": {"@type": "Organization", "name": {{ page.event.series | jsonify }}, "url": {{ page.event.series_url | jsonify }}}
+      "organizer": {"@type": "Organization", "name": {{ event_page.event.series | jsonify }}, "url": {{ event_page.event.series_url | jsonify }}}
     }
 {%- elsif is_essay %}
 {%- if page.translation and page.ref %}{% assign original = site.posts | where: "ref", page.ref | first %}{% endif %}

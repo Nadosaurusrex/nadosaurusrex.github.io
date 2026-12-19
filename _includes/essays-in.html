@@ -1,0 +1,25 @@
+{%- comment -%}
+  Sets `essays` to the essays a reader of one language sees, newest first:
+  every essay in that language (originals in _posts and translations in _translations),
+  plus any essay that has no version in that language yet, which then appears as it is,
+  in its own language. So no essay is ever missing from a list.
+  [include essays-in.html lang="it"]
+  Liquid's assign is global, so `essays` is set for the page that includes this.
+{%- endcomment -%}
+{%- assign ei_all = site.posts | concat: site.translations | sort: "date" | reverse -%}
+{%- assign essays = "" | split: "" -%}
+{%- for ei_post in ei_all -%}
+  {%- assign ei_show = false -%}
+  {%- if ei_post.lang == include.lang -%}
+    {%- assign ei_show = true -%}
+  {%- elsif ei_post.ref == nil -%}
+    {%- assign ei_show = true -%}
+  {%- else -%}
+    {%- assign ei_twins = ei_all | where: "ref", ei_post.ref | where: "lang", include.lang -%}
+    {%- if ei_twins.size == 0 %}{% assign ei_show = true %}{% endif -%}
+  {%- endif -%}
+  {%- if ei_show -%}
+    {%- assign ei_one = ei_all | where: "url", ei_post.url -%}
+    {%- assign essays = essays | concat: ei_one -%}
+  {%- endif -%}
+{%- endfor -%}

@@ -1,0 +1,51 @@
+# The site's words in its two languages, English and Italian.
+# Every page and essay exists in both. Each pair shares a `ref` in its front matter and
+# links to the other with one plain link at the right of the header (the `name` below,
+# written in its own language). Nothing guesses the reader's language or redirects them.
+# English is the site's default (site.lang): its pages are at the root, and it is the
+# hreflang x-default. Italian pages are under /it/. Essays keep the address they were
+# published at; a translation of an essay sits under /en/p/ or /it/p/.
+# Read by _layouts/default.html, _layouts/home.html, _layouts/post.html and the includes.
+en:
+  name: English
+  home: /
+  writing: /writing/
+  about: /about/
+  speaking: /speaking/
+  feed: /feed.xml
+  nav_writing: Writing
+  nav_about: About
+  # Must stay the same as `tagline` in _config.yml; the Italian one replaces it in the home page's title.
+  tagline: "Applied AI at Anthropic, writing Access"
+  writing_tagline: "Talent is everywhere. What's rare is a way in."
+  all_writing: "All writing"
+  no_posts: "No posts yet."
+  talks: Talks
+  for_organisers: "For event organisers: a short bio and the talks I give"
+  by: by
+  # Under the title of an essay that was written in the other language:
+  translated: "Translated from Italian"
+  # In a list, under an essay that has no English version yet:
+  written_in: {it: "In Italian"}
+  months: [January, February, March, April, May, June, July, August, September, October, November, December]
+  months_short: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
+it:
+  name: Italiano
+  home: /it/
+  writing: /it/writing/
+  about: /it/about/
+  speaking: /it/speaking/
+  feed: /it/feed.xml
+  nav_writing: Scritti
+  nav_about: Chi sono
+  tagline: "Applied AI in Anthropic, scrive Access"
+  writing_tagline: "Il talento c'è dappertutto. Quello che manca è un modo per entrare."
+  all_writing: "Tutti gli scritti"
+  no_posts: "Ancora nessun post."
+  talks: Interventi
+  for_organisers: "Per chi organizza eventi: una bio breve e gli interventi che tengo"
+  by: di
+  translated: "Tradotto dall'inglese"
+  written_in: {en: "In inglese"}
+  months: [gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ottobre, novembre, dicembre]
+  months_short: [gen, feb, mar, apr, mag, giu, lug, ago, set, ott, nov, dic]
