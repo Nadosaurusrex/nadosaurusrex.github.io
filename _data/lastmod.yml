@@ -1,0 +1,45 @@
+# The day each page last changed, for sitemap.xml: "source file": YYYY-MM-DD.
+# Written by tools/lastmod.py from the repository's history. Do not edit: run
+#   python3 tools/lastmod.py
+# That file says which day is meant and what counts as a change. tools/sync.py runs it on
+# every publish, and a check on every pull request fails if this file is out of date.
+
+"_posts/2026-01-24-laccesso-non-il-talento.md": 2026-12-19
+
+"_posts/2026-08-15-distribution-not-invention.md": 2026-12-19
+
+"_posts/2026-08-19-the-spoon-not-the-machine.md": 2026-12-19
+
+"_posts/2026-10-11-lintelligenza-che-sta-con-loro.md": 2026-12-06
+
+"_posts/2026-10-25-di-villaggio-in-villaggio.md": 2026-12-19
+
+"_translations/from-village-to-village.md": 2026-12-19
+
+"_translations/il-mestolo-non-la-macchina.md": 2026-12-19
+
+"_translations/la-distribuzione-non-linvenzione.md": 2026-12-19
+
+"_translations/laccesso-non-il-talento.md": 2026-12-19
+
+"_translations/the-intelligence-that-stays-with-them.md": 2026-12-19
+
+"about.md": 2026-12-19
+
+"index.html": 2026-12-20
+
+"it/about.md": 2026-12-19
+
+"it/index.html": 2026-12-19
+
+"it/speaking.md": 2026-12-19
+
+"it/talks/always-on-agent.md": 2026-12-19
+
+"it/writing.html": 2026-12-19
+
+"speaking.md": 2026-12-19
+
+"talks/always-on-agent.md": 2026-12-19
+
+"writing.html": 2026-12-19

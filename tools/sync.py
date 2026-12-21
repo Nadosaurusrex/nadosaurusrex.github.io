@@ -900,10 +900,33 @@ def git(*args, check=True) -> str:
     return out
 
 
+SITEMAP_DATES = "_data/lastmod.yml"
+
+
+def update_sitemap_dates() -> bool:
+    """
+    Bring the dates in sitemap.xml up to date: tools/lastmod.py rewrites _data/lastmod.yml
+    with the day each page last changed (today, for what this run changes).  If it cannot
+    run, say so and carry on: the posts matter more than the dates.  True if it ran.
+    """
+    if not os.path.isdir(os.path.join(ROOT, ".git")):
+        return False
+    p = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "lastmod.py")],
+                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    if p.returncode != 0:
+        warn("the dates in sitemap.xml were not updated (everything else is unaffected):\n%s"
+             % p.stdout.decode("utf-8", "replace").strip())
+    return p.returncode == 0
+
+
 def push_changes(summary: str) -> None:
     if not os.path.isdir(os.path.join(ROOT, ".git")):
         warn("not a git repository; skipping --push")
         return
+    # The sitemap's dates are committed after the pull, on top of what was changed elsewhere
+    # (below). A commit of that file made before the pull would conflict with theirs whenever
+    # both moved a date, so an uncommitted rewrite of it (a run without --push) is dropped here.
+    git("checkout", "-q", "HEAD", "--", SITEMAP_DATES, check=False)
     git("add", "-A")
     if not git("status", "--porcelain").strip():
         log("git: nothing new to commit")
@@ -916,6 +939,12 @@ def push_changes(summary: str) -> None:
     except RuntimeError as e:
         git("rebase", "--abort", check=False)
         raise RuntimeError("could not merge the changes made elsewhere; nothing was pushed.\n%s" % e)
+    # Today for what this run changed; and for a pull request merged elsewhere the day of its
+    # merge, which is known only now that it is here.
+    if update_sitemap_dates() and git("status", "--porcelain", "--", SITEMAP_DATES).strip():
+        git("add", "--", SITEMAP_DATES)
+        git("commit", "-q", "--no-verify", "-m", "Sitemap dates")
+        log("git: committed (Sitemap dates)")
     p = subprocess.run(["git", "-C", ROOT, "push", "-q"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     out = p.stdout.decode("utf-8", "replace")
     if p.returncode != 0:
@@ -954,6 +983,8 @@ def main(argv=None) -> int:
     total += n
     if args.push:
         push_changes("Sync: %d post(s) added or updated" % total if total else "Update site")
+    else:
+        update_sitemap_dates()
     return rc
 
 
