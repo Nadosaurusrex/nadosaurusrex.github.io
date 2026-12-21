@@ -201,6 +201,27 @@ class LastmodTest(unittest.TestCase):
         self.assertEqual(p.returncode, 1)
         self.assertIn("about.md: _data/lastmod.yml says 2026-03-05, the history says 2026-03-08", p.stderr.decode())
 
+    def test_check_after_an_essay_published_without_the_tool(self):
+        self.r.tool()
+        self.r.commit("2026-03-02T12:00:00+00:00", "dates")
+        self.r.write("_posts/2026-03-10-two.md", "---\ntitle: Two\nlang: en\nref: two\n---\nBody\n")
+        self.r.commit("2026-03-10T12:00:00+00:00", "Sync")              # as the publish script does: no tool
+        self.r.git("checkout", "-q", "-b", "work")
+        self.r.write("about.md", "---\nlayout: default\n---\nAbout, again\n")
+        self.r.commit("2026-03-12T12:00:00+00:00")
+        p = self.r.tool("--check")                                      # the next pull request carries it
+        self.assertEqual(p.returncode, 1)
+        said = p.stderr.decode()
+        self.assertIn("_posts/2026-03-10-two.md: _data/lastmod.yml says nothing, the history says 2026-03-10", said)
+        self.assertIn("index.html: _data/lastmod.yml says 2026-03-01, the history says 2026-03-10", said)
+        self.assertIn("writing.html: _data/lastmod.yml says 2026-03-01, the history says 2026-03-10", said)
+        self.assertIn("about.md: _data/lastmod.yml says 2026-03-01, the history says 2026-03-12", said)
+        self.assertIn("What to do: on this branch, run\n    python3 tools/lastmod.py\n", said)
+        self.assertIn("even when this branch changed none of the pages named above", said)
+        self.assertEqual(self.r.tool().returncode, 0)
+        self.r.commit("2026-03-12T12:05:00+00:00", "dates")
+        self.assertEqual(self.r.tool("--check").returncode, 0)
+
     def test_a_squashed_pull_request_counts_on_the_day_it_landed(self):
         self.r.git("checkout", "-q", "-b", "work")
         self.r.write("about.md", "---\nlayout: default\n---\nAbout, again\n")

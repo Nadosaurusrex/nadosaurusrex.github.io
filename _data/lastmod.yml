@@ -1,8 +1,8 @@
 # The day each page last changed, for sitemap.xml: "source file": YYYY-MM-DD.
 # Written by tools/lastmod.py from the repository's history. Do not edit: run
 #   python3 tools/lastmod.py
-# That file says which day is meant and what counts as a change. tools/sync.py runs it on
-# every publish, and a check on every pull request fails if this file is out of date.
+# That file says which day is meant and what counts as a change. A check on every pull
+# request fails if this file is out of date. A page that is not listed here yet: see sitemap.xml.
 
 "_posts/2026-01-24-laccesso-non-il-talento.md": 2026-12-19
 

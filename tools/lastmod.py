@@ -10,8 +10,12 @@ Standard library only (Python 3.8+).  Needs git and the repository's full histor
   python3 tools/lastmod.py --check    change nothing; fail if the file is out of date
   python3 tools/lastmod.py --list     print each page, its date and the commit it comes from
 
-tools/sync.py runs the first form on every publish, and .github/workflows/sitemap-dates.yml
-runs the second on every pull request, so nobody has to remember either.
+.github/workflows/sitemap-dates.yml runs the second form on every pull request and fails
+it when the file is out of date; the first form, run on that branch, brings it up to date.
+The publish script (tools/sync.py) does not run this tool.  After a publish the file is
+therefore one step behind until the next pull request: a new essay is not in it yet, and
+sitemap.xml gives it its publication date meanwhile; the home page and Writing, which
+now list that essay, keep their earlier day.  The day is then too early, never too late.
 
 Which day
   The day the change reached the main branch: GitHub Pages rebuilds the site on every
@@ -72,9 +76,19 @@ HEADER = """\
 # The day each page last changed, for sitemap.xml: "source file": YYYY-MM-DD.
 # Written by tools/lastmod.py from the repository's history. Do not edit: run
 #   python3 tools/lastmod.py
-# That file says which day is meant and what counts as a change. tools/sync.py runs it on
-# every publish, and a check on every pull request fails if this file is out of date.
+# That file says which day is meant and what counts as a change. A check on every pull
+# request fails if this file is out of date. A page that is not listed here yet: see sitemap.xml.
 """
+
+OUT_OF_DATE = """\
+lastmod: %s is out of date:
+%s
+What to do: on this branch, run
+    python3 tools/lastmod.py
+and commit %s.  Nothing else needs to change.
+This can be needed even when this branch changed none of the pages named above: an essay
+published since the tool last ran, or an earlier pull request merged on a later day than
+its commits, leaves the stored day behind until the tool runs again."""
 
 FM_RE = re.compile(r"\A---[ \t]*\r?\n(.*?\r?\n)?---[ \t]*(\r?\n|\Z)", re.S)
 INCLUDE_RE = re.compile(r"{%-?\s*include\s+([\w./-]+)")
@@ -354,8 +368,8 @@ def main(argv=None) -> int:
         wrong += ["  %s: listed in %s, but it is not a page of the site (any more)" % (path, OUT)
                   for path in sorted(set(have) - set(dates))]
         if wrong or (read(None, OUT) or b"").decode("utf-8", "replace") != render(dates):
-            print("lastmod: %s is out of date:\n%s\nRun  python3 tools/lastmod.py  and commit the result."
-                  % (OUT, "\n".join(wrong) or "  (its layout differs from what the tool writes)"), file=sys.stderr)
+            print(OUT_OF_DATE % (OUT, "\n".join(wrong) or "  (its layout differs from what the tool writes)",
+                                 OUT), file=sys.stderr)
             return 1
         print("lastmod: %s is up to date (%d pages)" % (OUT, len(dates)))
         return 0
