@@ -4,9 +4,23 @@ layout: default
 {%- assign lang = page.lang | default: site.lang -%}
 {%- assign t = site.data.i18n[lang] -%}
 {%- comment -%} The link to the other language's version is in the header (_layouts/default.html). {%- endcomment -%}
+{%- comment -%}
+  A talk's page also shows the clock times of its Event, so that readers see what the
+  structured data states (event.start_date and event.end_date, written as local time in
+  the English page's front matter, which the Italian page does not repeat). The line is
+  then long for a phone: it may break before the time zone, and nowhere after it
+  (.post-meta-times in the stylesheet).
+{%- endcomment -%}
+{%- assign event_from = "" -%}{%- assign event_to = "" -%}
+{%- if page.ref %}{% assign event_page = site.pages | where: "ref", page.ref | where: "lang", site.lang | first %}{% endif -%}
+{%- if event_page.event.start_date -%}
+  {%- assign event_from = event_page.event.start_date | slice: 11, 5 -%}
+  {%- assign event_to = event_page.event.end_date | slice: 11, 5 -%}
+{%- endif -%}
 <article class="post">
   <header class="post-header">
-    <p class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{% include date.html date=page.date lang=lang %}</time>
+    <p class="post-meta{% if event_from != "" %} post-meta-times{% endif %}"><time datetime="{{ page.date | date_to_xmlschema }}">{% include date.html date=page.date lang=lang %}</time>
+      {%- if event_from != "" %}, {% if event_to != "" %}{{ t.from_to | replace: "FROM", event_from | replace: "TO", event_to }}{% else %}{{ event_from }}{% endif %}{% if event_page.event.time_zone[lang] %} ({{ event_page.event.time_zone[lang] | replace: " ", "&nbsp;" }}){% endif %}{% endif %}
       {%- if page.tags and page.tags.size > 0 %} &middot; {{ page.tags | join: ", " }}{% endif -%}<span class="post-by">{{ t.by }} <a class="post-author" rel="author" href="{{ t.about | relative_url }}">{{ site.author | escape }}</a></span>
       {%- if page.translation %} &middot; {{ t.translated }}{% endif %}</p>
     <h1 class="post-title"{% if page.title_lang and page.title_lang != lang %} lang="{{ page.title_lang }}"{% endif %}>{{ page.title | escape }}</h1>

@@ -73,6 +73,7 @@ img, video { max-width: 100%; height: auto; }
 .post-meta { font-size: .85rem; color: var(--muted); margin: 0 0 .8rem; }
 .post-meta .post-by { margin-left: .5em; }
 .post-meta .post-author { color: inherit; }
+.post-meta-times .post-by { white-space: nowrap; }
 .post-title { font-size: 2.3rem; line-height: 1.1; margin: 0; font-weight: 700; letter-spacing: -.025em; }
 .post-subtitle { font-size: 1.2rem; color: var(--muted); margin: .7rem 0 0; line-height: 1.4; }
 .post-body { font-size: 1.08rem; line-height: 1.65; }
