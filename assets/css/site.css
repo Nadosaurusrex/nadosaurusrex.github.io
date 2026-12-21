@@ -15,7 +15,8 @@
   :root { --bg: #171a1c; --fg: #e9ecec; --muted: #99a1a5; --rule: #2b3034; --accent: #74d1a3; --code-bg: #22272a; }
 }
 * { box-sizing: border-box; }
-html { font-size: 18px; -webkit-text-size-adjust: 100%; }
+/* Root sizes are percentages of the reader's own browser text size: 18px and 17px at the usual 16px. */
+html { font-size: 112.5%; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); line-height: 1.6;
        text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
 a { color: var(--accent); text-decoration-thickness: .07em; text-underline-offset: .18em; }
@@ -108,7 +109,7 @@ img, video { max-width: 100%; height: auto; }
 .site-footer a:hover { color: var(--fg); }
 
 @media (max-width: 560px) {
-  html { font-size: 17px; }
+  html { font-size: 106.25%; }
   .hero-name { font-size: 2.1rem; }
   .post-title { font-size: 1.8rem; }
   .post-list li, .plain-list li { flex-direction: column; gap: .15rem; }
