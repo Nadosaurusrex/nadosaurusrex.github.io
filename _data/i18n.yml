@@ -15,6 +15,8 @@ en:
   feed: /feed.xml
   nav_writing: Writing
   nav_about: About
+  # The name of the previous/next links under an essay. Screen readers say it; it is not shown.
+  nav_essays: "More essays"
   # Must stay the same as `tagline` in _config.yml; the Italian one replaces it in the home page's title.
   tagline: "Applied AI at Anthropic, writing Access"
   writing_tagline: "Talent is everywhere. What's rare is a way in."
@@ -38,6 +40,7 @@ it:
   feed: /it/feed.xml
   nav_writing: Scritti
   nav_about: Chi sono
+  nav_essays: "Altri scritti"
   tagline: "Applied AI in Anthropic, scrive Access"
   writing_tagline: "Il talento c'è dappertutto. Quello che manca è un modo per entrare."
   all_writing: "Tutti gli scritti"

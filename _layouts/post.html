@@ -34,10 +34,13 @@ layout: default
         {%- if i_next < siblings.size %}{% assign next_essay = siblings[i_next] %}{% endif -%}
       {%- endif -%}
     {%- endfor %}
-    <nav class="post-nav">
+    {%- comment -%} Named, so that a screen reader can tell it from the header's navigation; left out where it would be empty (a talk). {%- endcomment -%}
+    {%- if prev_essay or next_essay %}
+    <nav class="post-nav" aria-label="{{ t.nav_essays }}">
       {% if prev_essay %}<a class="prev" href="{{ prev_essay.url | relative_url }}">&larr; {{ prev_essay.title | escape }}</a>{% endif %}
       {% if next_essay %}<a class="next" href="{{ next_essay.url | relative_url }}">{{ next_essay.title | escape }} &rarr;</a>{% endif %}
     </nav>
+    {%- endif %}
   </footer>
 </article>
 
