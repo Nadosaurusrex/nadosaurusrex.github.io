@@ -8,6 +8,8 @@
 # Read by _layouts/default.html, _layouts/home.html, _layouts/post.html and the includes.
 en:
   name: English
+  # og:locale, for software that draws link previews: language and territory (_layouts/default.html).
+  og_locale: en_GB
   home: /
   writing: /writing/
   about: /about/
@@ -33,6 +35,7 @@ en:
   months_short: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
 it:
   name: Italiano
+  og_locale: it_IT
   home: /it/
   writing: /it/writing/
   about: /it/about/
