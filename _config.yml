@@ -31,6 +31,8 @@ collections:
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
+  # sitemap.xml in this folder takes the place of the plugin's own (same addresses, true
+  # dates: see that file). The plugin stays, and would write a sitemap if the file went.
   - jekyll-sitemap
 feed:
   posts_limit: 50
