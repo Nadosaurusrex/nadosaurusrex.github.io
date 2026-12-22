@@ -16,6 +16,8 @@ event:
   # No picture of its own: the preview image is the site's default card, which is not
   # shown on the page, so the structured data does not name it as the talk's image.
   own_image: false
+  # NNIT's webinar, with three speakers: the title is NNIT's, so the page carries no "by" line.
+  byline: false
   series: "NNIT"
   series_url: "https://www.nnit.com/"
   page: "https://www.nnit.com/insights/online-events/webinar-scaling-ai-means-changing-the-process-with-nnit-and-anthropic"

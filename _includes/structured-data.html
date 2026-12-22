@@ -10,7 +10,8 @@
   Pages are matched by their `ref`, so each language's version gets the same kind of node.
   A talk's Event is one entity in both languages: its @id and facts come from the
   English page's front matter, which the Italian page does not repeat. A talk held in a
-  place names its venue; one held online (event.online) names the page it was held on.
+  place names its venue; one held online (event.online) names the page it was held on,
+  if it has one (event.page).
   A talk with no picture of its own (event.own_image: false) names no image.
   The facts come from _config.yml (title, description, person, social) and the
   page's own front matter. `versions` (the page's versions by language) is set by
@@ -110,7 +111,9 @@
       {%- endif %}
       {%- if event_page.event.online %}
       "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+      {%- if event_page.event.page %}
       "location": {"@type": "VirtualLocation", "url": {{ event_page.event.page | jsonify }}},
+      {%- endif %}
       {%- else %}
       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
       "location": {
