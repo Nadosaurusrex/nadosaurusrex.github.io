@@ -18,7 +18,7 @@ For work I bring these tools into companies, and one Tuesday in September I was 
 
 Instead she asks a question about her protein and Claude starts reasoning, and she can see it reason. Every step has a source, and the source opens with one click. When a chart comes out, she touches it, changes a parameter, watches it change. When she disagrees, she says so, and Claude goes back to the source and tells her where she's right and where she isn't. Twice it gets something wrong, and she notices in ten seconds, because the paper is right there next to it.
 
-At half past six she's supposed to stop. She has two kids to feed. She picks up the laptop, carries it into the kitchen, puts it down next to the stove and keeps reading while she chops vegetables. She switches it off at eight, to eat. The next day she tells the story in a meeting and her colleagues laugh, because they've done it too.
+At half past six she should stop. She has two kids to feed. She picks up the laptop, carries it into the kitchen, puts it down next to the stove and keeps reading while she chops vegetables. She switches it off at eight, to eat. The next day she tells the story in a meeting and her colleagues laugh, because they've done it too.
 
 So what does Sofie have that Lorenzo doesn't?
 
@@ -28,6 +28,6 @@ Lorenzo isn't lazy and he isn't stupid. For twenty years we've all learned to us
 
 I see a lot of scenes like this one, and a lot of excitement that lasts as long as the demo. Sofie's is different. It's the relief of someone who, for the first time, can check instead of trusting blindly.
 
-This blog started with one idea: talent is everywhere, and what's missing is a way in. Until now, the door has always been something outside the person: language, money, margin for error. For Lorenzo the door is a different one. Nobody told him he can stay.
+This blog started with one idea: talent is everywhere, what's missing is a way in. Until now, the door has always been something outside the person: language, money, margin for error. For Lorenzo the door is a different one. Nobody told him he can stay.
 
 Sofie and Lorenzo have the same tool. She stayed.
