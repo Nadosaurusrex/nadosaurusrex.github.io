@@ -8,7 +8,7 @@ lang: en
 ref: the-spoon-not-the-machine
 ---
 
-_"Intelligente ma non si applica."_ Intelligent, but doesn't apply himself. My teachers said it about me all through primary school, and I did the minimum to pass. Nobody said "dyslexia" until high school.
+_"Intelligente ma non si applica."_{: lang="it"} Intelligent, but doesn't apply himself. My teachers said it about me all through primary school, and I did the minimum to pass. Nobody said "dyslexia" until high school.
 
 I hear that sentence again now, about AI. A lot of people are worried that it makes you stupid. That you don't really learn anything with it. That it's cheating. Intelligent, but doesn't apply himself, said this time about everyone with a phone.
 
