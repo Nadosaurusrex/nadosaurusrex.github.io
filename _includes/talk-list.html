@@ -11,6 +11,9 @@
         <span class="post-list-title"{% if talk.title_lang and talk.title_lang != include.lang %} lang="{{ talk.title_lang }}"{% endif %}>{{ talk.title | escape }}</span>
         <span class="post-list-sub">{{ talk.where[include.lang] | default: talk.where.en | escape }}</span>
       </a>
+      {%- if talk.elsewhere %}
+      <span class="post-list-sub"><a href="{{ talk.elsewhere.url }}">{{ talk.elsewhere.text[include.lang] | default: talk.elsewhere.text.en | escape }}</a></span>
+      {%- endif %}
     </div>
     <span class="plain-list-meta">{% include date.html date=talk.date lang=include.lang style="short" %}</span>
   </li>
