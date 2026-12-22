@@ -17,8 +17,10 @@
 * { box-sizing: border-box; }
 /* Root sizes are percentages of the reader's own browser text size: 18px and 17px at the usual 16px. */
 html { font-size: 112.5%; -webkit-text-size-adjust: 100%; }
+/* overflow-wrap: a word too long for its line breaks inside the word instead of running off the side.
+   That happens to a reader with a large text size in a narrow window (see the end of this file). */
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); line-height: 1.6;
-       text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+       text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
 a { color: var(--accent); text-decoration-thickness: .07em; text-underline-offset: .18em; }
 a:hover { text-decoration-thickness: .14em; }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
@@ -49,7 +51,7 @@ img, video { max-width: 100%; height: auto; }
 .post-list, .plain-list { list-style: none; padding: 0; margin: 0; }
 .post-list li, .plain-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; padding: 0 0 1.35rem; }
 .post-list li:last-child, .plain-list li:last-child { padding-bottom: 0; }
-.post-list-main { flex: 1; }
+.post-list-main { flex: 1; min-width: 0; max-width: 100%; }
 .post-link { display: block; text-decoration: none; color: var(--fg); }
 .post-list-title { display: block; font-size: 1.1rem; font-weight: 650; line-height: 1.3; }
 .post-link:hover .post-list-title { color: var(--accent); }
@@ -57,7 +59,7 @@ img, video { max-width: 100%; height: auto; }
 .post-list-date, .plain-list-meta { font-size: .85rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .plain-list li span:first-child { font-size: 1.1rem; font-weight: 650; }
 .empty { color: var(--muted); }
-.home-links { font-size: .9rem; display: flex; gap: 1.3rem; }
+.home-links { font-size: .9rem; display: flex; flex-wrap: wrap; gap: .4rem 1.3rem; }
 .home-links a { color: var(--muted); text-decoration: none; }
 .home-links a:hover { color: var(--fg); }
 
@@ -114,5 +116,26 @@ img, video { max-width: 100%; height: auto; }
   .hero-name { font-size: 2.1rem; }
   .post-title { font-size: 1.8rem; }
   .post-list li, .plain-list li { flex-direction: column; gap: .15rem; }
+}
+/* Large text in a narrow window: nothing may run off the side (tried up to a browser text size of 72px
+   in windows from 320px wide). A long word breaks (overflow-wrap on body), the home page's row of links
+   wraps (flex-wrap above), and an item of a row may become narrower than its longest word (min-width).
+   What is kept on one line elsewhere in this file is let go only in a window too narrow for it. An em
+   in a media query is the reader's own text size, so each width below is the room that thing needs,
+   as measured: first up to 560px, then above, where the root size is larger. At the usual 16px none
+   of these applies in a window of 320px or more. */
+.site-header .wrap > *, .home-links > * { min-width: 0; }
+/* A date (needs 8.1em; 10.3em above 560px, where it stands beside its title, after a gap). */
+@media (max-width: 8.2em) and (max-width: 560px), (max-width: 10.35em) and (min-width: 560.01px) {
+  .post-list-date, .plain-list-meta { white-space: normal; }
+}
+/* The footer's row (needs 9.6em; 10.2em). */
+@media (max-width: 9.7em) and (max-width: 560px), (max-width: 10.25em) and (min-width: 560.01px) {
+  .site-footer .wrap { flex-wrap: wrap; row-gap: .4rem; }
+  .site-footer .wrap > * { min-width: 0; }
+}
+/* The talk page's time zone and byline (need 15.8em; 16.7em in Italian, a little less in English). */
+@media (max-width: 15.8em) and (max-width: 560px), (max-width: 16.75em) and (min-width: 560.01px) {
+  .post-meta-times .post-by { white-space: normal; }
 }
 @media print { .site-header nav, .site-footer, .post-follow, .post-nav { display: none; } body { background: #fff; color: #000; } }
