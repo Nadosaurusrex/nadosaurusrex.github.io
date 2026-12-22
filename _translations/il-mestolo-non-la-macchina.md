@@ -17,13 +17,13 @@ Noto che lo dice soprattutto chi ha sempre avuto un altro modo per entrare, e qu
 
 Voglio rendere giustizia a questa preoccupazione. Per chi la esprime può essere vera: se lasci che la macchina pensi al posto tuo, perdi davvero qualcosa.
 
-Poi ci sono le persone che non hanno mai avuto niente di tutto questo. Lente, non madrelingua, senza soldi per la strada lunga, a cui hanno detto che non sono il tipo. Non credo che siano meno intelligenti. Credo che nessuno si sia mai seduto con loro. **È in quelle mani che voglio l'AI.** Per loro è la prima cosa paziente che gli abbia mai spiegato qualcosa due volte, e sono i primi a sentirsi dire che è barare.
+Poi ci sono le persone che non hanno mai avuto niente di tutto questo. Lente, non madrelingua, senza soldi per la strada lunga, a cui hanno detto che non sono il tipo. Non credo che siano meno intelligenti. Credo che nessuno si sia mai seduto con loro. **È in quelle mani che voglio l'AI.** Per loro è la prima cosa paziente che gli abbia mai spiegato qualcosa due volte, e sono le prime a sentirsi dire che è barare.
 
 La frase dà la colpa al bambino di tutto quello che gli adulti non gli hanno mai dato: un nome per il problema, una persona che avesse tempo, un secondo tentativo. Da fuori, chi non ha accesso sembra identico a chi non si impegna. E chi usa l'unica cosa paziente che gli abbiano mai dato sembra identico a chi bara.
 
 Lo so perché in me non è mai cambiato niente.
 
-A casa mia madre si sedeva accanto a me con il mestolo di legno e restava finché non avevo imparato la cosa. Al primo anno di ingegneria ho quasi dovuto lasciare. Qualcuno mi ha dato un calendario di studio e mi ha passato i suoi appunti, e ho finito. Tutte e due le volte, il modo per entrare me l'ha messo in mano una persona.
+A casa, mia madre si sedeva accanto a me con il mestolo di legno e restava finché non avevo imparato la cosa. Al primo anno di ingegneria ho quasi dovuto lasciare. Qualcuno mi ha dato un calendario di studio e mi ha passato i suoi appunti, e ho finito. Tutte e due le volte, il modo per entrare me l'ha messo in mano una persona.
 
 Non è mai stato perché mi impegnavo di più.
 
@@ -35,7 +35,7 @@ L'AI ha la pazienza di mia madre. Ti sta accanto per tutto il tempo che serve, t
 
 Sceglie la persona che tiene il mestolo.
 
-Mia madre l'ha fatto per me. Adesso tocca a noi, con un'AI aperta sul tavolo. Prima di dire che una persona bara, o che si sta rimbambendo, **chiediti se qualcuno si è mai seduto con quella persona.** Poi siediti e fai in modo che sia il secondo caso: il suo problema, con le sue parole, guidi tu, e non te ne vai. Scegli la persona che avresti saltato, quella che tanto tempo fa hai deciso non si sarebbe applicata.
+Mia madre l'ha fatto per me. Adesso tocca a noi, con un'AI aperta sul tavolo. Prima di dire che una persona bara, o che si sta rimbambendo, **chiediti se qualcuno si è mai seduto con quella persona.** Poi siediti e fai in modo che sia il secondo caso: il suo problema, con le sue parole, guidi tu, e non te ne vai. Scegli la persona che avresti saltato, quella che tanto tempo fa hai deciso che non si sarebbe applicata.
 
 Una volta sembravo così anch'io.
 
