@@ -21,14 +21,14 @@ Questa pagina è per chi organizza eventi. Qui trovi una bio breve da copiare co
 {: .bio-label}
 
 <div class="bio-copy" markdown="1">
-Nadir Mohamed è Member of Technical Staff nel team Applied AI di Anthropic e vive a Londra. È di Milano e ha studiato ingegneria aerospaziale. Su nadirmohamed.com scrive Access, saggi su chi ha un modo per entrare quando arriva l'AI. Le opinioni sono sue.
+Nadir Mohamed è Member of Technical Staff nel team Applied AI di Anthropic e vive a Londra. È di Milano e ha studiato ingegneria aerospaziale. Su nadirmohamed.com scrive Access, saggi su chi ha un modo per entrare quando arriva l'AI. Le opinioni che esprime sono sue.
 </div>
 
 ### Più lunga, circa 100 parole
 {: .bio-label}
 
 <div class="bio-copy" markdown="1">
-Nadir Mohamed è Member of Technical Staff nel team Applied AI di Anthropic, a Londra, dove aiuta le aziende a costruire con Claude. È di Milano, ha studiato ingegneria aerospaziale e prima di Londra ha vissuto a Dublino e a Parigi. Prima di Anthropic ha lavorato in Stripe, Salesforce e Microsoft, dove costruiva strumenti di AI che le persone di quelle aziende usavano ogni giorno. Su nadirmohamed.com scrive Access, saggi su chi ha un modo per entrare quando arriva l'AI. A dicembre 2026 ha tenuto il keynote <span lang="en">"An always-on agent is asleep most of the time"</span> al Build It Summit di Parigi. Le opinioni sono sue.
+Nadir Mohamed è Member of Technical Staff nel team Applied AI di Anthropic, a Londra, dove aiuta le aziende a costruire con Claude. È di Milano, ha studiato ingegneria aerospaziale e prima di Londra ha vissuto a Dublino e a Parigi. Prima di Anthropic ha lavorato in Stripe, Salesforce e Microsoft, dove costruiva strumenti di AI che le persone di quelle aziende usavano ogni giorno. Su nadirmohamed.com scrive Access, saggi su chi ha un modo per entrare quando arriva l'AI. A dicembre 2026 ha tenuto il keynote <span lang="en">"An always-on agent is asleep most of the time"</span> al Build It Summit di Parigi. Le opinioni che esprime sono sue.
 </div>
 
 ## Interventi che tengo
