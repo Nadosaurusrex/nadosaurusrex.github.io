@@ -19,6 +19,22 @@
   {%- include essays-in.html lang=include.lang %}
   {%- assign cdata_end_token = "]]>" %}
   {%- assign cdata_end_token_escaped = "]]]]><![CDATA[>" %}
+  {%- comment %}
+    Some feed readers do not apply xml:base. So an address in an entry's text that leaves out
+    the host is written in full, with the scheme and host that xml:base would give it:
+    "//host/path" gets the site's scheme, and "/path" gets the site's scheme and host.
+    The "//" pair is replaced first, so the "/" pair never meets such an address.
+    This is done inside tags only: the text is cut at each "<", and what stands before the
+    next ">" is a tag. A code sample that shows such an address therefore stays as written.
+    It covers href and src in double quotes, which is how kramdown writes every attribute.
+  {% endcomment %}
+  {%- assign feed_root = "/" | absolute_url | split: "/" %}
+  {%- assign feed_scheme = feed_root[0] | append: "//" %}
+  {%- assign feed_origin = feed_scheme | append: feed_root[2] | append: "/" %}
+  {%- assign href_scheme = 'href="' | append: feed_scheme %}
+  {%- assign href_origin = 'href="' | append: feed_origin %}
+  {%- assign src_scheme = 'src="' | append: feed_scheme %}
+  {%- assign src_origin = 'src="' | append: feed_origin %}
   {%- for post in essays limit: site.feed.posts_limit %}
   <entry{% if post.lang != include.lang %} xml:lang="{{ post.lang | xml_escape }}"{% endif %}>
     {%- assign post_title = post.title | smartify | strip_html | normalize_whitespace | xml_escape %}
@@ -27,7 +43,16 @@
     <published>{{ post.date | date_to_xmlschema }}</published>
     <updated>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</updated>
     <id>{{ post.url | absolute_url | xml_escape }}</id>
-    <content type="html" xml:base="{{ post.url | absolute_url | xml_escape }}"><![CDATA[{{ post.content | strip | replace: cdata_end_token, cdata_end_token_escaped }}]]></content>
+    {%- assign post_parts = post.content | strip | split: "<" %}
+    {%- capture post_html %}
+      {%- for post_part in post_parts %}
+        {%- if forloop.first %}{{ post_part }}{% else %}
+          {%- assign post_tag = post_part | split: ">" | first -%}
+          <{{ post_tag | replace: 'href="//', href_scheme | replace: 'href="/', href_origin | replace: 'src="//', src_scheme | replace: 'src="/', src_origin }}{{ post_part | remove_first: post_tag }}
+        {%- endif %}
+      {%- endfor %}
+    {%- endcapture %}
+    <content type="html" xml:base="{{ post.url | absolute_url | xml_escape }}"><![CDATA[{{ post_html | replace: cdata_end_token, cdata_end_token_escaped }}]]></content>
     <author><name>{{ site.author | xml_escape }}</name></author>
     {%- assign post_summary = post.description | default: post.excerpt %}
     {%- if post_summary and post_summary != empty %}

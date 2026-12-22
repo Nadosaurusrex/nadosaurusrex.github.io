@@ -23,6 +23,10 @@
   It takes the home page's title from site.tagline, which is English: an Italian page gets the Italian one. {%- endcomment -%}
   {%- capture seo_tags %}{% seo %}{% endcapture %}
   {%- if t.tagline != site.tagline %}{% assign seo_tags = seo_tags | replace: site.tagline, t.tagline %}{% endif %}
+  {%- comment -%} The plugin writes og:locale as the bare language ("en"); Open Graph defines it as language and territory ("en_GB"). {%- endcomment -%}
+  {%- assign og_locale_bare = 'property="og:locale" content="' | append: lang | append: '"' %}
+  {%- assign og_locale_full = 'property="og:locale" content="' | append: t.og_locale | append: '"' %}
+  {%- if t.og_locale %}{% assign seo_tags = seo_tags | replace: og_locale_bare, og_locale_full %}{% endif %}
   {{ seo_tags | split: '<script type="application/ld+json">' | first | strip }}
   {% include structured-data.html %}
   <link rel="preload" href="{{ '/assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>

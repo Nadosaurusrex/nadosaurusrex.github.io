@@ -1,0 +1,44 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+{%- comment -%}
+  The sitemap. jekyll-sitemap would write this file, and leaves it alone because it is
+  here. This one lists the same addresses in the same order: every essay and translation,
+  every page (not the 404 page, not a file with `sitemap: false`), then any plain HTML or
+  PDF file. The one difference is <lastmod>: the plugin gave an essay its publication
+  date and a page none. Here each address gets the day its page last changed, from
+  _data/lastmod.yml, which tools/lastmod.py writes from the repository's history (that
+  file says what counts as a change).
+  A page that is not in the data file yet:
+  - an essay or translation gets its publication date, as the plugin gave it, which is
+    true for an essay that has just been published. Not if that date is still to come,
+    or is missing (Jekyll then puts the time of the build in its place);
+  - any other page gets no <lastmod>: no date is better than a wrong one.
+  The day of the build is never used, which is why a plain HTML or PDF file gets none.
+{%- endcomment %}
+<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- assign entries = "" | split: "" %}
+{%- assign collections = site.collections | where_exp: "collection", "collection.output != false" %}
+{%- for collection in collections %}{% assign entries = entries | concat: collection.docs %}{% endfor %}
+{%- assign entries = entries | concat: site.html_pages | where_exp: "entry", "entry.sitemap != false" | where_exp: "entry", "entry.url != '/404.html'" %}
+{%- for entry in entries %}
+{%- assign changed = site.data.lastmod[entry.path] %}
+<url>
+<loc>{{ entry.url | replace: "/index.html", "/" | absolute_url | xml_escape }}</loc>
+{%- if changed %}
+<lastmod>{{ changed | date: "%Y-%m-%d" }}</lastmod>
+{%- elsif entry.collection and entry.date < site.time %}
+<lastmod>{{ entry.date | date_to_xmlschema }}</lastmod>
+{%- endif %}
+</url>
+{%- endfor %}
+{%- assign plain_files = site.static_files | where_exp: "file", "file.sitemap != false" | where_exp: "file", "file.name != '404.html'" %}
+{%- for file in plain_files %}
+{%- if file.extname == ".html" or file.extname == ".htm" or file.extname == ".xhtml" or file.extname == ".pdf" %}
+<url>
+<loc>{{ file.path | replace: "/index.html", "/" | absolute_url | xml_escape }}</loc>
+</url>
+{%- endif %}
+{%- endfor %}
+</urlset>

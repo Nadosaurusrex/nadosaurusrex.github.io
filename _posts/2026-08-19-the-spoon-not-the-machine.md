@@ -5,13 +5,13 @@ subtitle: "AI has my mother's patience. Somebody still has to hold the spoon."
 date: 2026-08-19 00:00:00 +0000
 slug: "the-spoon-not-the-machine"
 source_file: "posts/the-spoon-not-the-machine.md"
-source_sha: 40ab77137bff9719
+source_sha: 9b504fa2f843a0a2
 description: "AI has my mother's patience. Somebody still has to hold the spoon."
 lang: "en"
 ref: "the-spoon-not-the-machine"
 ---
 
-_"Intelligente ma non si applica."_ Intelligent, but doesn't apply himself. My teachers said it about me all through primary school, and I did the minimum to pass. Nobody said "dyslexia" until high school.
+_"Intelligente ma non si applica."_{: lang="it"} Intelligent, but doesn't apply himself. My teachers said it about me all through primary school, and I did the minimum to pass. Nobody said "dyslexia" until high school.
 
 I hear that sentence again now, about AI. A lot of people are worried that it makes you stupid. That you don't really learn anything with it. That it's cheating. Intelligent, but doesn't apply himself, said this time about everyone with a phone.
 

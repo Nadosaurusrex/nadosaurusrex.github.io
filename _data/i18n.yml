@@ -8,6 +8,8 @@
 # Read by _layouts/default.html, _layouts/home.html, _layouts/post.html and the includes.
 en:
   name: English
+  # og:locale, for software that draws link previews: language and territory (_layouts/default.html).
+  og_locale: en_GB
   home: /
   writing: /writing/
   about: /about/
@@ -15,6 +17,8 @@ en:
   feed: /feed.xml
   nav_writing: Writing
   nav_about: About
+  # The name of the previous/next links under an essay. Screen readers say it; it is not shown.
+  nav_essays: "More essays"
   # Must stay the same as `tagline` in _config.yml; the Italian one replaces it in the home page's title.
   tagline: "Applied AI at Anthropic, writing Access"
   writing_tagline: "Talent is everywhere. What's rare is a way in."
@@ -23,6 +27,8 @@ en:
   talks: Talks
   for_organisers: "For event organisers: a short bio and the talks I give"
   by: by
+  # The clock times of a talk, beside its date (_layouts/post.html):
+  from_to: "FROM to TO"
   # Under the title of an essay that was written in the other language:
   translated: "Translated from Italian"
   # In a list, under an essay that has no English version yet:
@@ -31,6 +37,7 @@ en:
   months_short: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
 it:
   name: Italiano
+  og_locale: it_IT
   home: /it/
   writing: /it/writing/
   about: /it/about/
@@ -38,6 +45,7 @@ it:
   feed: /it/feed.xml
   nav_writing: Scritti
   nav_about: Chi sono
+  nav_essays: "Altri scritti"
   tagline: "Applied AI in Anthropic, scrive Access"
   writing_tagline: "Il talento c'è dappertutto. Quello che manca è un modo per entrare."
   all_writing: "Tutti gli scritti"
@@ -45,6 +53,7 @@ it:
   talks: Interventi
   for_organisers: "Per chi organizza eventi: una bio breve e gli interventi che tengo"
   by: di
+  from_to: "dalle FROM alle TO"
   translated: "Tradotto dall'inglese"
   written_in: {en: "In inglese"}
   months: [gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ottobre, novembre, dicembre]
