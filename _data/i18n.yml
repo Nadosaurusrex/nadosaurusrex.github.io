@@ -27,6 +27,8 @@ en:
   talks: Talks
   for_organisers: "For event organisers: a short bio and the talks I give"
   by: by
+  # The clock times of a talk, beside its date (_layouts/post.html):
+  from_to: "FROM to TO"
   # Under the title of an essay that was written in the other language:
   translated: "Translated from Italian"
   # In a list, under an essay that has no English version yet:
@@ -51,6 +53,7 @@ it:
   talks: Interventi
   for_organisers: "Per chi organizza eventi: una bio breve e gli interventi che tengo"
   by: di
+  from_to: "dalle FROM alle TO"
   translated: "Tradotto dall'inglese"
   written_in: {en: "In inglese"}
   months: [gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ottobre, novembre, dicembre]

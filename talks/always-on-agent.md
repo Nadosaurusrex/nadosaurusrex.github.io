@@ -12,6 +12,8 @@ event:
   name: "An always-on agent is asleep most of the time"
   start_date: "2026-12-03T14:20:00+01:00"
   end_date: "2026-12-03T14:40:00+01:00"
+  # Shown on the page after the two clock times above, in the page's language:
+  time_zone: {en: "Paris time", it: "ora di Parigi"}
   venue: "CNIT Paris La Défense"
   locality: "Puteaux"
   country: "FR"

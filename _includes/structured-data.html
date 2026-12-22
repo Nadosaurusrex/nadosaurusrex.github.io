@@ -3,8 +3,10 @@
   Every page carries the same WebSite and the same Person, each with a stable @id,
   so search engines read one entity for "Nadir Mohamed" wherever they land, in English
   or in Italian: the Person node is the same, word for word, on every page.
-  Then one node for the page itself: the home page (Person as main entity),
-  About and Speaking (ProfilePage), an essay (BlogPosting) or the talk (WebPage about an Event).
+  Then one node for the page itself: the home page, About and Speaking (ProfilePage,
+  with the Person as main entity), an essay (BlogPosting) or the talk (WebPage about an Event).
+  The home page is a ProfilePage because every essay gives it as the author's address
+  (author.url), and Google recommends profile page markup for an author's page on the same site.
   Pages are matched by their `ref`, so each language's version gets the same kind of node.
   The talk's Event is one entity in both languages: its @id and facts come from the
   English page's front matter, which the Italian page does not repeat.
@@ -52,7 +54,7 @@
     }
 {%- if page.ref == 'home' %},
     {
-      "@type": "WebPage",
+      "@type": "ProfilePage",
       "@id": {{ page_url | append: '#webpage' | jsonify }},
       "url": {{ page_url | jsonify }},
       "name": {{ site.title | jsonify }},
