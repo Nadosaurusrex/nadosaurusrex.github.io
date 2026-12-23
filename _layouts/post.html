@@ -23,7 +23,7 @@ layout: default
   <header class="post-header">
     <p class="post-meta{% if event_from != "" %} post-meta-times{% endif %}"><time datetime="{% if event_page.event and event_from == "" %}{{ page.date | date: "%Y-%m-%d" }}{% else %}{{ page.date | date_to_xmlschema }}{% endif %}">{% include date.html date=page.date lang=lang %}</time>
       {%- if event_from != "" %}, {% if event_to != "" %}{{ t.from_to | replace: "FROM", event_from | replace: "TO", event_to }}{% else %}{{ event_from }}{% endif %}{% if event_page.event.time_zone[lang] %} ({{ event_page.event.time_zone[lang] | replace: " ", "&nbsp;" }}){% endif %}{% endif %}
-      {%- if page.tags and page.tags.size > 0 %} &middot; {{ page.tags | join: ", " }}{% endif -%}{% unless event_page.event.byline == false %}<span class="post-by">{{ t.by }} <a class="post-author" rel="author" href="{{ t.about | relative_url }}">{{ site.author | escape }}</a></span>{% endunless %}
+      {%- if page.tags and page.tags.size > 0 %} &middot; {{ page.tags | join: ", " }}{% endif -%}{% unless event_page.event.byline == false %}<span class="post-by">{{ t.by }} <a class="post-author" rel="author" href="{{ t.about | relative_url }}" aria-label="{{ site.author | escape }}, {{ t.nav_about | escape }}">{{ site.author | escape }}</a></span>{% endunless %}
       {%- if page.translation %} &middot; {{ t.translated }}{% endif %}</p>
     <h1 class="post-title"{% if page.title_lang and page.title_lang != lang %} lang="{{ page.title_lang }}"{% endif %}>{{ page.title | escape }}</h1>
     {% if page.subtitle %}<p class="post-subtitle">{{ page.subtitle | escape }}</p>{% endif %}

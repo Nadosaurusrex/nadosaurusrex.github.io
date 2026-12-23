@@ -16,6 +16,9 @@ en:
   speaking: /speaking/
   feed: /feed.xml
   nav_writing: Writing
+  # Also the end of the byline link's name on an essay or talk page ("Nadir Mohamed, About"),
+  # which a screen reader says in place of the bare name, so that the link can be told from the
+  # site title in the header, which has the same text and leads to the home page (_layouts/post.html).
   nav_about: About
   # The name of the previous/next links under an essay. Screen readers say it; it is not shown.
   nav_essays: "More essays"

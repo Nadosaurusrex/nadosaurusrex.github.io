@@ -10,7 +10,10 @@ image: /assets/img/talks/nadir-mohamed-build-it-summit-keynote.jpg
 This page is for people who organise events. It has a short bio you can copy as it is, the talks I give now, and the talks I have given. To ask me to speak, write to me on [LinkedIn](https://www.linkedin.com/in/nadosaurusrex). Views in my talks, as everywhere on this site, are my own.
 
 <figure class="talk-photo">
-  <img src="{{ '/assets/img/talks/nadir-mohamed-build-it-summit-keynote.jpg' | relative_url }}" width="1456" height="819" alt="Nadir Mohamed on stage at Build It Summit in Paris, giving the keynote An always-on agent is asleep most of the time">
+  <picture>
+    <source type="image/webp" srcset="{{ '/assets/img/talks/nadir-mohamed-build-it-summit-keynote-800.webp' | relative_url }} 800w, {{ '/assets/img/talks/nadir-mohamed-build-it-summit-keynote-1456.webp' | relative_url }} 1456w" sizes="(min-width: 42.75em) 39.94em, calc(100vw - 2.65em)">
+    <img src="{{ '/assets/img/talks/nadir-mohamed-build-it-summit-keynote.jpg' | relative_url }}" width="1456" height="819" fetchpriority="high" alt="Nadir Mohamed on stage at Build It Summit in Paris, giving the keynote An always-on agent is asleep most of the time">
+  </picture>
   <figcaption>Build It Summit, CNIT Paris La Défense. Photo by <a href="https://www.linkedin.com/posts/jeanne-sauron_ravie-davoir-pu-assister-%C3%A0-fost-paris-cette-ugcPost-7534430515576168448-Luw0/">Jeanne Sauron</a>.</figcaption>
 </figure>
 

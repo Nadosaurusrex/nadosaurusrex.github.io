@@ -63,6 +63,10 @@ img, video { max-width: 100%; height: auto; }
 .home-links a { color: var(--muted); text-decoration: none; }
 .home-links a:hover { color: var(--fg); }
 
+/* The photo is as wide as the text column. The pages that show it say so in the picture's "sizes",
+   so that the browser can pick a file of the right size: 39.94em from a window of 42.75em (--max less
+   the padding of .wrap, at the root size of 112.5%), below that the window less 2.65em. An em there is
+   the reader's own text size. If --max, that padding or the root sizes change, change those values too. */
 .talk-photo { margin: 0 0 2rem; }
 .talk-photo img { display: block; width: 100%; height: auto; border-radius: 6px; }
 .talk-photo figcaption { font-size: .85rem; color: var(--muted); margin-top: .5rem; }
