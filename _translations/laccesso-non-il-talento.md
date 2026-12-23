@@ -21,13 +21,13 @@ Se eri troppo lento per processi rigidi, troppo atipico per le etichette profess
 
 L'AI elimina questo requisito di allineamento.
 
-Se sai leggere e scrivere, puoi imparare a usare l'AI. E una volta imparato, hai più raggio d'azione. Hai degli strumenti. Hai un modo per compensare quello che il mondo ha deciso che ti mancava.
+Se sai leggere e scrivere, puoi imparare a usare l'AI. E una volta imparato, hai un raggio d'azione più ampio. Hai degli strumenti. Hai un modo per compensare quello che il mondo ha deciso che ti mancava.
 
 Con l'AI ci vogliono 20 minuti e un problema vero, invece degli anni che richiedono i percorsi tradizionali.
 
 Come quando scrivi una mail a un ufficio pubblico in una lingua che non è la tua, e sei abbastanza sicuro che ti ignorino perché la tua grammatica ti fa sembrare un bambino che chiede il permesso invece di un cittadino che chiede quello che gli spetta.
 
-Come quando devi trasformare l'idea confusa delle due di notte in qualcosa di abbastanza chiaro perché il tuo capo non pensi che parli per enigmi.
+Come quando trasformi l'idea confusa delle due di notte in qualcosa di abbastanza chiaro perché il tuo capo non pensi che parli per enigmi.
 
 Come quando sei lento con i programmi, non perché sei incapace, ma perché leggi davvero cosa fanno i pulsanti prima di cliccarli, e vieni penalizzato per questo mentre quelli che cliccano veloce rompono le cose sicuri di sé e vengono promossi lo stesso.
 
@@ -37,7 +37,7 @@ Questo conta soprattutto per chi ha un reddito basso e poco margine per sbagliar
 
 L'AI costruisce il ponte che mancava.
 
-Visto che il potere si sta democratizzando, che l'intelligenza non è scarsa e che strumenti un tempo riservati alle istituzioni stanno diventando utilizzabili dai singoli, il mio compito è mettere questi strumenti nelle mani di chi è stato dimenticato. Persone che non sono mai state messe nelle condizioni di farcela.
+Visto che il potere si sta democratizzando, che l'intelligenza non scarseggia e che strumenti un tempo riservati alle istituzioni stanno diventando utilizzabili dai singoli, il mio compito è mettere questi strumenti nelle mani di chi è stato dimenticato. Persone che non sono mai state messe nelle condizioni di farcela.
 
 Voglio insegnare e far vedere che:
 
