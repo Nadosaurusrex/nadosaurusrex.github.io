@@ -4,12 +4,15 @@
   so search engines read one entity for "Nadir Mohamed" wherever they land, in English
   or in Italian: the Person node is the same, word for word, on every page.
   Then one node for the page itself: the home page, About and Speaking (ProfilePage,
-  with the Person as main entity), an essay (BlogPosting) or the talk (WebPage about an Event).
+  with the Person as main entity), an essay (BlogPosting) or a talk (WebPage about an Event).
   The home page is a ProfilePage because every essay gives it as the author's address
   (author.url), and Google recommends profile page markup for an author's page on the same site.
   Pages are matched by their `ref`, so each language's version gets the same kind of node.
-  The talk's Event is one entity in both languages: its @id and facts come from the
-  English page's front matter, which the Italian page does not repeat.
+  A talk's Event is one entity in both languages: its @id and facts come from the
+  English page's front matter, which the Italian page does not repeat. A talk held in a
+  place names its venue; one held online (event.online) names the page it was held on,
+  if it has one (event.page).
+  A talk with no picture of its own (event.own_image: false) names no image.
   The facts come from _config.yml (title, description, person, social) and the
   page's own front matter. `versions` (the page's versions by language) is set by
   _layouts/default.html.
@@ -79,7 +82,8 @@
 {%- elsif event_page.event %}
 {%- assign event_url = event_page.url | absolute_url %}
 {%- assign event_desc = event_page.description | default: page_desc %}
-{%- if event_page.image %}{% assign event_image = event_page.image | absolute_url %}{% endif %},
+{%- assign event_image = nil %}
+{%- if event_page.image and event_page.event.own_image != false %}{% assign event_image = event_page.image | absolute_url %}{% endif %},
     {
       "@type": "WebPage",
       "@id": {{ page_url | append: '#webpage' | jsonify }},
@@ -87,7 +91,7 @@
       "name": {{ page.title | jsonify }},
       "description": {{ page_desc | jsonify }},
       "inLanguage": {{ page_lang | jsonify }},
-      {%- if page_image %}
+      {%- if page_image and event_image %}
       "primaryImageOfPage": {"@type": "ImageObject", "url": {{ page_image | jsonify }}},
       {%- endif %}
       "isPartOf": {"@id": {{ website_id | jsonify }}},
@@ -105,12 +109,19 @@
       {%- if event_page.event.end_date %}
       "endDate": {{ event_page.event.end_date | jsonify }},
       {%- endif %}
+      {%- if event_page.event.online %}
+      "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+      {%- if event_page.event.page %}
+      "location": {"@type": "VirtualLocation", "url": {{ event_page.event.page | jsonify }}},
+      {%- endif %}
+      {%- else %}
       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
       "location": {
         "@type": "Place",
         "name": {{ event_page.event.venue | jsonify }},
         "address": {"@type": "PostalAddress", "addressLocality": {{ event_page.event.locality | jsonify }}, "addressCountry": {{ event_page.event.country | jsonify }}}
       },
+      {%- endif %}
       {%- if event_image %}
       "image": {{ event_image | jsonify }},
       {%- endif %}
