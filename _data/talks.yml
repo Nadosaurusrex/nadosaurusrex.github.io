@@ -1,6 +1,8 @@
 # Talks given, newest first. Listed on both home pages (under Talks / Interventi) and on
 # both speaking pages (under Past talks / Interventi passati). A talk keeps the title it
 # was given under, in every language; `where` and `link` follow the page's language.
+# `elsewhere` is optional: a second link, shown under the line, to a page about the talk
+# on someone else's site, for a talk whose `link` is its page on this site.
 - title: "An always-on agent is asleep most of the time"
   title_lang: en
   date: 2026-12-03
@@ -17,5 +19,10 @@
     en: "Webinar with NNIT, online"
     it: "Webinar con NNIT, online"
   link:
-    en: https://www.nnit.com/insights/online-events/webinar-scaling-ai-means-changing-the-process-with-nnit-and-anthropic
-    it: https://www.nnit.com/insights/online-events/webinar-scaling-ai-means-changing-the-process-with-nnit-and-anthropic
+    en: /talks/scaling-ai-means-changing-the-process/
+    it: /it/talks/scaling-ai-means-changing-the-process/
+  elsewhere:
+    url: https://www.nnit.com/insights/online-events/webinar-scaling-ai-means-changing-the-process-with-nnit-and-anthropic
+    text:
+      en: "NNIT’s page for the webinar"
+      it: "La pagina di NNIT sul webinar"
