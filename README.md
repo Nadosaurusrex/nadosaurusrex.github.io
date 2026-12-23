@@ -1,6 +1,8 @@
-# Blog
+# nadirmohamed.com
 
-A plain Jekyll site published by GitHub Pages (built by GitHub on every push; no local tooling needed).
+This repository holds the source of [nadirmohamed.com](https://nadirmohamed.com), the personal site of Nadir Mohamed. The site has a short bio, the essays of Access and a list of talks, in English and Italian. The views on it are Nadir Mohamed's own.
+
+The site was at nadosaurusrex.github.io until December 2026, and that address now redirects to nadirmohamed.com. It is a plain Jekyll site that GitHub Pages builds on every push to the main branch; no local tooling is needed to build it.
 
 - Posts live in _posts/ (generated).  Write new ones as Markdown files in posts/ and run
   python3 tools/sync.py --push
