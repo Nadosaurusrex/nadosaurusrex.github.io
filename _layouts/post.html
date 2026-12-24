@@ -32,14 +32,6 @@ layout: default
     {{ content }}
   </div>
   <footer class="post-footer">
-    {%- if page.collection == "posts" or page.collection == "translations" %}
-    {%- assign linkedin = site.social.links | where_exp: "l", "l contains 'linkedin.com'" | first %}
-    {%- if lang == "it" %}
-    <p class="post-follow">Scrivo un nuovo post ogni tanto. Per leggere il prossimo, seguimi su <a href="{{ linkedin }}" rel="me" data-follow="linkedin">LinkedIn</a> o iscriviti al <a href="{{ t.feed | relative_url }}" type="application/atom+xml" data-follow="rss">feed RSS</a>.</p>
-    {%- else %}
-    <p class="post-follow">I write a new post every now and then. To read the next one, follow me on <a href="{{ linkedin }}" rel="me" data-follow="linkedin">LinkedIn</a> or subscribe to the <a href="{{ t.feed | relative_url }}" type="application/atom+xml" data-follow="rss">RSS feed</a>.</p>
-    {%- endif %}
-    {%- endif %}
     {%- comment -%} Previous and next essay in the same language, originals and translations together. {%- endcomment -%}
     {%- assign siblings = site.posts | concat: site.translations | where: "lang", lang | sort: "date" -%}
     {%- assign prev_essay = nil -%}{%- assign next_essay = nil -%}
@@ -49,7 +41,37 @@ layout: default
         {%- if i_prev >= 0 %}{% assign prev_essay = siblings[i_prev] %}{% endif -%}
         {%- if i_next < siblings.size %}{% assign next_essay = siblings[i_next] %}{% endif -%}
       {%- endif -%}
-    {%- endfor %}
+    {%- endfor -%}
+    {%- comment -%}
+      Under an essay's text, one more essay in the same language: its title as a link and
+      its description as its front matter has it (the title alone if it has none). It is the
+      next newer essay; under the newest it is the oldest, so every essay names another and
+      a newly published one is taken up at the next build with no edit here. An essay that
+      is alone in its language shows nothing. A talk's page shows nothing. Text only.
+      The script at the end of this file counts a click on the title.
+    {%- endcomment -%}
+    {%- assign read_next = nil -%}
+    {%- if page.collection == "posts" or page.collection == "translations" -%}
+      {%- if next_essay %}{% assign read_next = next_essay %}{% else %}{% assign read_next = siblings.first %}{% endif -%}
+      {%- if read_next.url == page.url %}{% assign read_next = nil %}{% endif -%}
+    {%- endif -%}
+    {%- if read_next %}
+    <div class="post-next">
+      <p class="post-next-label">{{ t.read_next }}</p>
+      <p class="post-next-title"><a href="{{ read_next.url | relative_url }}" data-read-next="{{ lang }}">{{ read_next.title | escape }}</a></p>
+      {%- if read_next.description %}
+      <p class="post-next-desc">{{ read_next.description | escape }}</p>
+      {%- endif %}
+    </div>
+    {%- endif %}
+    {%- if page.collection == "posts" or page.collection == "translations" %}
+    {%- assign linkedin = site.social.links | where_exp: "l", "l contains 'linkedin.com'" | first %}
+    {%- if lang == "it" %}
+    <p class="post-follow">Scrivo un nuovo post ogni tanto. Per leggere il prossimo, seguimi su <a href="{{ linkedin }}" rel="me" data-follow="linkedin">LinkedIn</a> o iscriviti al <a href="{{ t.feed | relative_url }}" type="application/atom+xml" data-follow="rss">feed RSS</a>.</p>
+    {%- else %}
+    <p class="post-follow">I write a new post every now and then. To read the next one, follow me on <a href="{{ linkedin }}" rel="me" data-follow="linkedin">LinkedIn</a> or subscribe to the <a href="{{ t.feed | relative_url }}" type="application/atom+xml" data-follow="rss">RSS feed</a>.</p>
+    {%- endif %}
+    {%- endif %}
     {%- comment -%} Named, so that a screen reader can tell it from the header's navigation; left out where it would be empty (a talk). {%- endcomment -%}
     {%- if prev_essay or next_essay %}
     <nav class="post-nav" aria-label="{{ t.nav_essays }}">
@@ -92,6 +114,20 @@ layout: default
       if (e.type === 'auxclick' && e.button !== 1) return;
       count('follow-' + this.getAttribute('data-follow'), 0);
     }
+{%- if read_next %}
+
+    // Click on the essay named under the text: read-next-en or read-next-it
+    // (the language of this page), once per click.
+    var next = document.querySelector('.post-next a[data-read-next]');
+    if (next) {
+      next.addEventListener('click', onNext);
+      next.addEventListener('auxclick', onNext);
+    }
+    function onNext(e) {
+      if (e.type === 'auxclick' && e.button !== 1) return;
+      count('read-next-' + this.getAttribute('data-read-next'), 0);
+    }
+{%- endif %}
 
     function onScroll() {
       var rect = body.getBoundingClientRect();
