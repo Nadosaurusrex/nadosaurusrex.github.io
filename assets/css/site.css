@@ -108,10 +108,10 @@ img, video { max-width: 100%; height: auto; }
 /* One more essay under an essay's text: a label, the title as a link, the essay's description.
    Text only, in the sizes of a row of the essay lists (.post-list-title, .post-list-sub). */
 .post-next { margin: 0 0 1.5rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
-.post-next p { margin: 0; }
-.post-next-title { font-size: 1.1rem; font-weight: 650; line-height: 1.3; margin-top: .3rem; }
+.post-next-label { margin: 0; }
+.post-next-title { font-size: 1.1rem; font-weight: 650; line-height: 1.3; margin: .3rem 0 0; }
 .post-next-title a { text-decoration: none; }
-.post-next-desc { font-size: .95rem; margin-top: .15rem; }
+.post-next-desc { font-size: .95rem; margin: .15rem 0 0; }
 .post-follow { margin: 0 0 1.5rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
 .post-nav { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .post-nav a { text-decoration: none; max-width: 48%; }

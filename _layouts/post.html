@@ -59,7 +59,7 @@ layout: default
     <div class="post-next">
       <p class="post-next-label">{{ t.read_next }}</p>
       <p class="post-next-title"><a href="{{ read_next.url | relative_url }}" data-read-next="{{ lang }}">{{ read_next.title | escape }}</a></p>
-      {%- if read_next.description %}
+      {%- if read_next.description and read_next.description != "" %}
       <p class="post-next-desc">{{ read_next.description | escape }}</p>
       {%- endif %}
     </div>
