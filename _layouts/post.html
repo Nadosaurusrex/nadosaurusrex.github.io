@@ -48,7 +48,8 @@ layout: default
       next newer essay; under the newest it is the oldest, so every essay names another and
       a newly published one is taken up at the next build with no edit here. An essay that
       is alone in its language shows nothing. A talk's page shows nothing. Text only.
-      The script at the end of this file counts a click on the title.
+      It is a navigation region named by its own label, so that a screen reader lists it
+      among the page's landmarks. The script at the end of this file counts a click on the title.
     {%- endcomment -%}
     {%- assign read_next = nil -%}
     {%- if page.collection == "posts" or page.collection == "translations" -%}
@@ -56,13 +57,13 @@ layout: default
       {%- if read_next.url == page.url %}{% assign read_next = nil %}{% endif -%}
     {%- endif -%}
     {%- if read_next %}
-    <div class="post-next">
-      <p class="post-next-label">{{ t.read_next }}</p>
+    <nav class="post-next" aria-labelledby="post-next-label">
+      <p class="post-next-label" id="post-next-label">{{ t.read_next }}</p>
       <p class="post-next-title"><a href="{{ read_next.url | relative_url }}" data-read-next="{{ lang }}">{{ read_next.title | escape }}</a></p>
       {%- if read_next.description and read_next.description != "" %}
       <p class="post-next-desc">{{ read_next.description | escape }}</p>
       {%- endif %}
-    </div>
+    </nav>
     {%- endif %}
     {%- if page.collection == "posts" or page.collection == "translations" %}
     {%- assign linkedin = site.social.links | where_exp: "l", "l contains 'linkedin.com'" | first %}
