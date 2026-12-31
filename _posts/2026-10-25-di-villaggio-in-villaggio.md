@@ -4,8 +4,8 @@ title: "Di villaggio in villaggio"
 date: 2026-10-25 00:00:00 +0000
 slug: "di-villaggio-in-villaggio"
 source_file: "posts/di-villaggio-in-villaggio.md"
-source_sha: 91f196a6e7c1a658
-description: "L'AI diventa più intelligente ogni pochi mesi, ma quell'intelligenza va ai laboratori. Chi è indietro resta indietro, perché nessuno ricostruisce il posto dove vive."
+source_sha: 5ca50bd6a250e4b7
+description: "Le persone indietro restano indietro, perché nessuno ricostruisce il posto dove vivono."
 lang: "it"
 ref: "di-villaggio-in-villaggio"
 ---

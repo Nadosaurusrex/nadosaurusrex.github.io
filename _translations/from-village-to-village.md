@@ -5,7 +5,7 @@ permalink: /en/p/from-village-to-village/
 lang: en
 ref: di-villaggio-in-villaggio
 translation: true
-description: "AI is getting smarter every few months, but that intelligence goes to the labs. The people who are behind stay behind, because nobody rebuilds the place where they live."
+description: "The people who are behind stay behind, because nobody rebuilds the place where they live."
 ---
 
 [In January I wrote]({{ site.baseurl }}/p/laccesso-non-il-talento/) that if you can read, you can move forward. I thought AI was there to serve humanity and could help the weak. After months of study, I think the frontier is heading toward research. And yes, a cure for cancer helps them too, but the people who are behind stay behind, because nobody rebuilds the place where they live.

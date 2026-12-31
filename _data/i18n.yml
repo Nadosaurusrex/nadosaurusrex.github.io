@@ -22,6 +22,9 @@ en:
   nav_about: About
   # The name of the previous/next links under an essay. Screen readers say it; it is not shown.
   nav_essays: "More essays"
+  # The label over the one essay named under an essay's text (_layouts/post.html). Not "Read next":
+  # the follow line just under it says "To read the next one", meaning the next new post.
+  read_next: "Keep reading"
   # Must stay the same as `tagline` in _config.yml; the Italian one replaces it in the home page's title.
   tagline: "Applied AI at Anthropic, writing Access"
   writing_tagline: "Talent is everywhere. What's rare is a way in."
@@ -49,6 +52,7 @@ it:
   nav_writing: Scritti
   nav_about: Chi sono
   nav_essays: "Altri scritti"
+  read_next: "Leggi anche"
   tagline: "Applied AI in Anthropic, scrive Access"
   writing_tagline: "Il talento c'è dappertutto. Quello che manca è un modo per entrare."
   all_writing: "Tutti gli scritti"
