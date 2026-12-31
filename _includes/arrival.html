@@ -1,0 +1,101 @@
+{%- comment -%}
+  Where a reader arrives from, as one GoatCounter event per arrival: arrive-<kind>:<path>.
+  <path> is the page's address as the visit itself is counted: count.js takes it from the
+  canonical link, so on the site's own host a marker in the address does not change it.
+  <kind> is one of:
+
+    search     the referrer is a search engine
+    ai         the referrer is an AI assistant
+    linkedin   the referrer is LinkedIn
+    github     the referrer is GitHub
+    other      the referrer is any other site
+    none       the browser gave no referrer (a typed address, a bookmark, many apps)
+
+  Many apps pass no referrer, so a link can carry a marker: ?ref=linkedin or ?ref=github
+  on a link posted there. A marker is read when the referrer is empty or is a site on none
+  of the lists below; a referrer that is on a list says where the reader was and comes
+  first. ref and utm_source are read alike, and a host on the lists is a marker too
+  (ChatGPT adds utm_source=chatgpt.com to the links it gives). Any other marker is
+  ignored. The canonical link of every page is written at build time and stays the plain
+  address.
+
+  Nothing is sent when the reader comes from another page of this site, reloads, or
+  comes back with the browser's back and forward buttons: those are not arrivals. A
+  browser set to give no referrer at all hides a move inside the site, which then counts
+  as "none". Like the visit, the event waits until the page is visible. It goes through
+  count.js, so everything that script leaves uncounted (a local preview, the reader's own
+  opt-out) is left uncounted here too. This file is included after the tag that loads
+  count.js: the event is sent once that script has loaded, and never if it does not load.
+
+  The event's name holds the kind and nothing else about the reader. It is sent without
+  the referring address. count.js adds what it adds to every count: the page's title, the
+  screen's width, the address's query string, a flag for automated browsers and a random
+  number.
+
+  The host lists are short on purpose. An engine or assistant that is not on them counts
+  as "other". "search" is the search engine's own host: Google's and Bing's AI answers
+  count there, and so does a link opened from the Google app on Android, which names
+  itself and not a page (as the LinkedIn app does).
+{%- endcomment -%}
+<script>
+  (function () {
+    var timing = window.performance || {};
+    var nav = timing.getEntriesByType && timing.getEntriesByType('navigation')[0];
+    var how = nav ? nav.type : (timing.navigation ? ['navigate', 'reload', 'back_forward'][timing.navigation.type] : '');
+    if (how === 'reload' || how === 'back_forward') return;
+
+    function bare(host) { return host.toLowerCase().replace(/^www\./, ''); }
+
+    function kindOf(host) {
+      host = bare(host);
+      if (/(^|\.)(linkedin\.com|lnkd\.in)$/.test(host) || host === 'com.linkedin.android') return 'linkedin';
+      if (/(^|\.)github\.com$/.test(host)) return 'github';
+      if (/(^|\.)(chatgpt\.com|chat\.openai\.com|claude\.ai|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com|chat\.mistral\.ai|chat\.deepseek\.com|grok\.com|meta\.ai|poe\.com|you\.com|phind\.com|duck\.ai)$/.test(host)) return 'ai';
+      if (/^(google|yandex)\.[a-z]{2,3}(\.[a-z]{2})?$/.test(host) ||
+          /(^|\.)(bing\.com|duckduckgo\.com|search\.brave\.com|search\.yahoo\.com|search\.yahoo\.co\.jp|ecosia\.org|startpage\.com|qwant\.com|kagi\.com|baidu\.com|ya\.ru)$/.test(host) ||
+          host === 'com.google.android.googlequicksearchbox') return 'search';
+      return 'other';
+    }
+
+    function marker() {
+      var parts = location.search.slice(1).split('&'), i, pair, value, kind;
+      for (i = 0; i < parts.length; i++) {
+        pair = parts[i].split('=');
+        if (pair[0] !== 'ref' && pair[0] !== 'utm_source') continue;
+        value = (pair[1] || '').toLowerCase();
+        kind = (value === 'linkedin' || value === 'github') ? value : kindOf(value);
+        if (kind !== 'other') return kind;
+      }
+      return '';
+    }
+
+    var referrer = document.referrer;
+    var from = /^[a-z][a-z0-9+.-]*:\/\/([^\/?#:@]+)/i.exec(referrer);
+    if (from && bare(from[1]) === bare(location.hostname)) return;
+
+    var kind = referrer ? (from ? kindOf(from[1]) : 'other') : 'none';
+    if (kind === 'other' || kind === 'none') kind = marker() || kind;
+
+    function send() {
+      if (document.visibilityState && document.visibilityState !== 'visible') {
+        document.addEventListener('visibilitychange', function seen() {
+          if (document.visibilityState !== 'visible') return;
+          document.removeEventListener('visibilitychange', seen);
+          send();
+        });
+        return;
+      }
+      try {
+        window.goatcounter.count({
+          path: function (path) { return 'arrive-' + kind + ':' + path; },
+          referrer: '',
+          event: true
+        });
+      } catch (e) {}
+    }
+
+    var counter = document.querySelector('script[data-goatcounter]');
+    if (window.goatcounter && window.goatcounter.count) send();
+    else if (counter) counter.addEventListener('load', send);
+  })();
+  </script>
